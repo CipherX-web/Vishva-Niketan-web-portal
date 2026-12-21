@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us | Vishva Niketan Sanctuary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#303030",
+                        "secondary-container": "#fed488",
+                        "outline-variant": "#c3c8c1",
+                        "tertiary-fixed": "#e4e2dd",
+                        "on-tertiary-fixed-variant": "#474744",
+                        "secondary-fixed-dim": "#e9c176",
+                        "primary-fixed-dim": "#b4cdb8",
+                        "surface-bright": "#fbf9f8",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#785a1a",
+                        "on-primary-fixed-variant": "#364c3c",
+                        "tertiary-fixed-dim": "#c8c6c2",
+                        "surface-container": "#efeded",
+                        "primary-container": "#1b3022",
+                        "on-background": "#1b1c1c",
+                        "tertiary-container": "#2b2c29",
+                        "surface-container-low": "#f5f3f3",
+                        "outline": "#737973",
+                        "on-tertiary-container": "#94938f",
+                        "primary-fixed": "#d0e9d4",
+                        "surface-container-highest": "#e4e222",
+                        "on-surface": "#1b1c1c",
+                        "surface": "#fbf9f8",
+                        "surface-container-high": "#eae8e7",
+                        "on-error": "#ffffff",
+                        "on-primary-container": "#819986",
+                        "tertiary": "#171815",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#b4cdb8",
+                        "background": "#fbf9f8",
+                        "surface-dim": "#dbd9d9",
+                        "on-error-container": "#93000a",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#4d6453",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed": "#0b2013",
+                        "primary": "#061b0e",
+                        "on-secondary-fixed-variant": "#5d4201",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed": "#ffdea5",
+                        "on-tertiary-fixed": "#1b1c19",
+                        "inverse-on-surface": "#f2f0f0",
+                        "secondary": "#775a19",
+                        "on-secondary-fixed": "#261900",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e4e2e2",
+                        "on-surface-variant": "#434843",
+                        "burnt-gold": "#b58d3d"
+                    },
+                    "borderRadius": {
+                        "none": "0",
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "gutter-md": "32px",
+                        "stack-md": "24px",
+                        "section-gap-v": "160px",
+                        "content-gap-v": "80px",
+                        "margin-page": "64px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-sm": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "display-lg": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .cinematic-reveal {
+            animation: reveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .scrolled-header {
+            background-color: rgba(251, 249, 248, 0.95);
+            backdrop-filter: blur(12px);
+            padding-top: 1rem !important;
+            padding-bottom: 1rem !important;
+            box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+        }
+        .shadow-ambient {
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-page py-6 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md transition-all duration-300 ease-in-out" id="main-nav">
+<div class="font-headline-sm text-headline-sm tracking-tighter text-primary dark:text-on-primary-fixed cursor-pointer">
+<img alt="Vishva Niketan Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFWEhADjqyB5jFM5CI5olxKvOwC2fek672KyVUxGhE8ZkEjtQ3CyDWYWhTHsKRip5AtBp-GBc6h50oRXGDfgl1QjelL9_A05T7GuehgZXHFoyOhNIzsJ3Jo9LEPJ0Kg98If8dKvKAaOHSnAwkhnDDWKE3Y9A2uRGtGsVk_Vi9YQX7I1i9KI2jJWs_J9BK73i6Ir0vZIRJqYwzZnbxx0ddxVXKLMcyYcj-qmmxl4iIKeETQoE4BomX2h5ym49SCiLLYUFD-8n5wbLkR"/>
+</div>
+<div class="hidden md:flex gap-gutter-md items-center">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Home</a>
+<a class="font-label-lg text-label-lg text-secondary dark:text-secondary-fixed border-b border-secondary dark:border-secondary-fixed pb-1" href="#">About Us</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Programmes</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Accommodation &amp; Facilities</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Resources</a>
+</div>
+<div>
+<div class="flex items-center gap-4">
+<button class="bg-burnt-gold text-white font-label-lg text-label-lg px-6 py-3 rounded-none hover:opacity-90 transition-opacity uppercase tracking-widest">Submit a Booking Inquiry</button>
+<button class="text-secondary font-label-lg text-label-lg px-4 py-3 hover:text-primary transition-colors uppercase tracking-widest">Donate</button>
+</div>
+</div>
+</nav>
+<main class="overflow-x-hidden">
+<!-- Section 1: Hero -->
+<section class="relative min-h-[95vh] flex items-center justify-center pt-24">
+<div class="absolute inset-0 z-0 overflow-hidden">
+<div class="absolute inset-0 bg-primary/30 z-10"></div>
+<img alt="The stone archway entrance to Vishva Niketan Sanctuary" class="w-full h-full object-cover cinematic-reveal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4VjVrz8_HqnpR6TxJtAbGreOdyhfHWUCgK-rMi3CU95T32Sn9uCQ7e65cUuXW4Ne3a71J7HRru-YwomRtaXTBDuZoO_eHCrLxiPpGl58yw0tJw0CnGkhmoiWk7nvrmEnWDGNSUZs8p6vRyyoi-aMMLt6irsebYhEpkrBj1bFdKSgfb6O7KDWxVxr0pvupy-CvabD1TH-9Dsyit3G9Y8UvhUyAQHzlDxHf5wFFm1vYzL6FY8G8fNwQf2kD-3GTwz2FguQgDt7lFnI8" style="opacity: 0;"/>
+</div>
+<div class="relative z-20 max-w-5xl px-margin-page text-center text-white">
+<h1 class="font-display-lg text-display-lg mb-stack-md cinematic-reveal">Our Story, Philosophy &amp; Foundations of Awakening</h1>
+<div class="h-16 w-px bg-white/40 mx-auto mb-gutter-md"></div>
+<div class="bg-black/20 backdrop-blur-md border border-white/10 p-gutter-md cinematic-reveal" style="animation-delay: 0.2s;">
+<p class="font-body-lg text-body-lg leading-relaxed max-w-4xl mx-auto cinematic-reveal" style="opacity: 0;">
+                        We believe that lasting peace in the world can only emerge when human beings discover peace within themselves. Vishva Niketan was founded on the understanding that social healing begins with inner transformation. When individuals learn to calm the conflicts within their own minds, they become capable of contributing towards a more compassionate and harmonious society. In a world increasingly shaped by stress, division, and emotional exhaustion, the Centre offers a space for stillness, reflection, and reconnection.
+                    </p>
+</div>
+</div>
+</section>
+<!-- Section 2: Historical Legacy & Six Dimensions -->
+<section class="py-section-gap-v px-margin-page max-w-screen-2xl mx-auto">
+<div class="grid md:grid-cols-2 gap-gutter-md items-start">
+<div class="space-y-stack-md pr-gutter-md">
+<span class="font-label-lg text-label-lg text-secondary uppercase tracking-widest">Heritage of Peace</span>
+<h2 class="font-headline-lg text-headline-lg cinematic-reveal" style="opacity: 0;">Our History &amp; Deep Roots in Community Awakening</h2>
+<div class="h-1 w-24 bg-secondary-container"></div>
+<p class="font-body-lg text-body-lg text-on-surface-variant leading-loose cinematic-reveal" style="opacity: 0;">
+                        Dr. A. T. Ariyaratne is the Founder of the Sarvodaya Shramadana Movement — Sri Lanka’s largest grassroots humanitarian movement based on the principle of Shramadana: the sharing of labour, thought, and energy for the awakening of all. Founded in 1958, Sarvodaya emerged from a simple yet transformative act of service. Together with his colleagues, he developed a holistic philosophy of awakening known as Sarvodaya — 'the awakening of all'.
+                    </p>
+<div class="pt-stack-md space-y-4">
+<h3 class="font-label-lg text-label-lg uppercase tracking-widest text-primary border-b border-outline-variant/30 pb-2">The Six Dimensions of Awakening</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-6">
+<div class="flex items-start gap-3">
+<span class="text-secondary">•</span>
+<span class="font-body-md text-on-surface-variant"><strong>Paurushodaya</strong> – Human Personality Awakening</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="text-secondary">•</span>
+<span class="font-body-md text-on-surface-variant"><strong>Kutumbodaya</strong> – Family Awakening</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="text-secondary">•</span>
+<span class="font-body-md text-on-surface-variant"><strong>Gramodaya</strong> – Village Awakening</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="text-secondary">•</span>
+<span class="font-body-md text-on-surface-variant"><strong>Nagarodaya</strong> – Urban Community Awakening</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="text-secondary">•</span>
+<span class="font-body-md text-on-surface-variant"><strong>Deshodaya</strong> – National Awakening</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="text-secondary">•</span>
+<span class="font-body-md text-on-surface-variant"><strong>Vishvodaya</strong> – Universal Awakening</span>
+</div>
+</div>
+</div>
+</div>
+<div class="relative aspect-[4/5] overflow-hidden group">
+<div class="absolute inset-0 border-[1px] border-secondary/20 z-10 m-6"></div>
+<img alt="Portrait of Dr. A.T. Ariyaratne" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105 cinematic-reveal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCicEuTfGc8lKDnXRYlFfvPG4wJ819x6aFbxJfFV3oRK5ivmf3AmCea5SrSAuBaaSAn5txhuh9NbrKv2C4BzbN03UxgQT9_UC1ZsBvfVsE7_O004sLEapsJRS3zioUlhJGfS6MPZy1knFi5UG2m1cQdofmFf9r9wqENnS_iy-8JOYde7F5R7tg5WXt_DF9857BdOqeo_JH4WgkAsqE_sQc9BbizeJBjpCuI11BUxLbh0tGCd4qiR7cks282b5rrWeCULpSGlz0zXlfu" style="opacity: 0;"/>
+</div>
+</div>
+</section>
+<!-- Section 3: Founder's Vision -->
+<section class="bg-surface-container-low py-section-gap-v">
+<div class="max-w-screen-xl mx-auto px-margin-page">
+<div class="bg-surface-container border border-outline-variant/10 shadow-sm p-gutter-md md:p-section-gap-v/4 relative overflow-hidden">
+<div class="grid md:grid-cols-12 gap-gutter-md">
+<div class="md:col-span-4">
+<div class="aspect-square bg-surface-dim overflow-hidden shadow-ambient">
+<img alt="Historical documents and library" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 cinematic-reveal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB63tJIi4IISkiCJ35y9Arx6G4UTPuAuqkynFTL9RFIwfWyLjTxl6ZHSRjTpovyl4tX1TL3ANlB4q1jP3hjMcHv1ATWZTvumOXQVAvd-o45QZv-EZXJaXGbA_4V5Df9pVbs_aYybCVGFR_mU-V11-fWB731NopJu9UK4XJk9NlEBmn51VzP2-qTBfljuF8yAqFp2aAgdg2TVHUNtCsGr63mJkkP3CBYj8ktPbuucvbCo2lboiT72hlU3KSItr5FeRXZM0ZWdP1OC2Ei" style="opacity: 0;"/>
+</div>
+</div>
+<div class="md:col-span-8 flex flex-col justify-center space-y-stack-md">
+<h2 class="font-headline-lg text-headline-lg cinematic-reveal" style="opacity: 0;">The Vision of Dr. A.T. Ariyaratne</h2>
+<div class="font-body-lg text-body-lg text-on-surface-variant leading-relaxed space-y-4">
+<p class="cinematic-reveal" style="opacity: 0;">
+                                    Sarvodaya believes that mind is supreme, and awakening is a three-dimensional, integrated process that unfolds within the human personality. It begins with a continuous inner inquiry into the true nature of one’s psycho-physical being. Each of us is called to ask: Who am I? What is the path to genuine and lasting happiness? Is happiness found in the expansion of greed, hatred, and ignorance or in their gradual dissolution? 
+                                </p>
+<p class="cinematic-reveal" style="opacity: 0;">
+                                    Second, how do I awaken to the realities of society in all its complexity? Thirdly, how do I awaken myself to the realities of my natural environment—comprising land, water, air, sunlight, and all living beings?
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Peace Knowledge Hub -->
+<section class="py-section-gap-v px-margin-page max-w-screen-2xl mx-auto">
+<div class="grid md:grid-cols-2 gap-12 items-stretch">
+<div class="order-2 md:order-1 relative min-h-[400px]">
+<img alt="Museum and exhibit cases" class="w-full h-full object-cover shadow-ambient rounded-none cinematic-reveal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDL0XeYduqLoVNlFMpZvikYjpb6sevHCgiUk8rvMXwt6cXoZcYc44xEcjkFnako0j4hxuka9Gyt4AtxDnLpNN83izpJYvf7z-ANT9Wa0mifXP3aJj_c6zfN-pBEPwQz9s8inoscdkl65stj5KY6iZmfBJg_f8_pwwNjkdfUu4TrDkE3-iszuTZ6T4skGXXuB6-4H6w8Qhobs--mwz6Y9L5yFRyJ4s_6VBVuZ980eI4Ay03NX2rpahdl3z6Wc59BCByOe-xlwrev1ldZ" style="opacity: 0;"/>
+</div>
+<div class="order-1 md:order-2 flex flex-col justify-center space-y-stack-md">
+<span class="font-label-lg text-label-lg text-secondary uppercase tracking-widest flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">history_edu</span> Intellectual Repository
+                    </span>
+<h2 class="font-headline-lg text-headline-lg cinematic-reveal" style="opacity: 0;">Our Peace Knowledge Hub</h2>
+<div class="font-body-lg text-body-lg text-on-surface-variant space-y-4">
+<p class="cinematic-reveal" style="opacity: 0;">
+                            The archives at Vishva Niketan preserve the historical memory and evolving journey of the Sarvodaya Shramadana Movement since its founding in 1958. Our Peace Knowledge Hub is systematically organized to support deep academic study, reflection, and research across key spiritual repositories:
+                        </p>
+<ul class="space-y-2 font-body-md list-none pl-0">
+<li class="flex items-start gap-3"><span class="text-secondary">•</span> ‘Astounding Vision of Luminary’ Curated Mobile Exhibition</li>
+<li class="flex items-start gap-3"><span class="text-secondary">•</span> ‘Ariyaabhimanee’ Peace Museum of National &amp; International Honours</li>
+<li class="flex items-start gap-3"><span class="text-secondary">•</span> ‘Ahinsa’ Peace Library (Housing 4,000+ books, periodicals, and full Tripitaka translation)</li>
+<li class="flex items-start gap-3"><span class="text-secondary">•</span> ‘Sarva Udaya’ Chronological &amp; Thematic Archives</li>
+<li class="flex items-start gap-3"><span class="text-secondary">•</span> ‘Portal to the Mind’ Global Digital Archives repository on archive.org</li>
+</ul>
+</div>
+<div class="pt-stack-md">
+<button class="group flex items-center gap-4 text-primary font-label-lg text-label-lg uppercase tracking-widest font-bold">
+                            INQUIRE FOR RESEARCH ACCESS
+                            <span class="material-symbols-outlined transition-transform group-hover:translate-x-2">arrow_right_alt</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Sacred Spaces -->
+<section class="py-section-gap-v bg-surface-container-highest/10">
+<div class="max-w-screen-xl mx-auto px-margin-page text-center mb-content-gap-v">
+<h2 class="font-headline-lg text-headline-lg mb-2 cinematic-reveal" style="opacity: 0;">Upholding our Sacred Spaces</h2>
+<h3 class="font-headline-sm italic text-secondary mb-stack-md">Pinnacle of Awakening and Healing for All – From Self to Society to Earth</h3>
+<div class="h-px w-32 bg-secondary/30 mx-auto mb-stack-md"></div>
+<p class="max-w-4xl mx-auto font-body-lg text-body-lg text-on-surface-variant leading-relaxed cinematic-reveal" style="opacity: 0;">
+                    To maintain the contemplative, sacred atmosphere of the Centre, all visitors and retreatants are expected to adhere to our strict Code of Conduct: Observe Noble Silence, take every step with mindfulness, and speak every word with awareness. Guests must refrain from smoking, consuming alcohol, or bringing non-vegetarian food into the premises. While on the grounds, all shall be barefooted and attired in white.
+                </p>
+</div>
+<div class="px-margin-page max-w-screen-2xl mx-auto">
+<div class="grid md:grid-cols-3 gap-6">
+<div class="group relative overflow-hidden aspect-[3/4]">
+<img alt="White Buddha statue" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 cinematic-reveal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB-fIsoqlfAq2P1_wG49e_dnMMo0tfA-4sU2qZ32i4W7AmLj2Nb3falnCRd0NqRlVDqLVZ85H-F4jlYxcvNdckKwTbs_yh7hVT3oGHzDbH0CoWnOEs0WXKqEHE9AObe50FYxeaeMJFuOKkoCLoLtHzYkw6CGbw-Nk9_carr-ADrzJoRwWt_wRr-w8ceXOPeSpzvl3npbDwgSN71vZkqxPiuFQwj7KyfwKd_tlZGMVWgPpeiCmzd_OVRfJWaLRsVCk-LoV8hcqpZ9c_9" style="opacity: 0;"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-stack-md">
+<span class="text-white font-label-lg text-label-lg uppercase tracking-widest">Purity &amp; Presence</span>
+</div>
+</div>
+<div class="group relative overflow-hidden aspect-[3/4] md:translate-y-12">
+<img alt="Meditation hall" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 cinematic-reveal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAjf5DY_WmkdPCdrm-uhfqkxjOOy9JxP4WUhsczVYm2RVO8aQekwQnAE9-3ElByJrMRTs9oYsu4xpcR8NabZRhvfwJGBHEbEGnBZfI1w7_IOu2gATaeW8U8scvhGoJPGKNIWkdnIzCLH4Lee7GPoFS-iRt6_6xNB7YeLikTPUAE0UnxIEA01qDSOLFfokyf_oKEUB9dmXhaPscD_uBPGCZeGdSxfxHcjHZ3dXKrodLehntNAS_cJkiJF4cPaRh6ihqofaWiJg8Zt-BB" style="opacity: 0;"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-stack-md">
+<span class="text-white font-label-lg text-label-lg uppercase tracking-widest">Space for Stillness</span>
+</div>
+</div>
+<div class="group relative overflow-hidden aspect-[3/4]">
+<img alt="Aerial view of sanctuary" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 cinematic-reveal" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDK9DKM3ztOjOl1U2CY9A8eUJLq8VvHDUycdclWikJOn-Xt4sVDFLExsKO8d_ybDdQlIe_wyIzRHQW1YJtyMHRrf6tswD24t9iNEVmIjXg7Y_stPC9UHmG8Ynd86AfEqU0g2Eu6IGG9FLwi-3DU55ShJVuH-kgka_gdn4FS44c2DbjKU0bXKokD3NL0hLkQPngwwHose0Vga8DFI4epa7KgoepnxQ-cQvdLjbtBYxH3ZPAYyEBjcWGxAJPyq51EuRmWitAWWwTR32Rz" style="opacity: 0;"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-stack-md">
+<span class="text-white font-label-lg text-label-lg uppercase tracking-widest">Universal Harmony</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-margin-page py-section-gap-v grid grid-cols-1 md:grid-cols-4 gap-gutter-md bg-surface-container-low dark:bg-tertiary">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-on-tertiary-container mb-6">Vishva Niketan</span>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container mb-8 max-w-xs">Pinnacle of Awakening and Healing for All – From Self to Society to Earth.</p>
+<div class="flex space-x-4 mt-auto">
+<a class="text-primary/60 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">language</span></a>
+<a class="text-primary/60 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">photo_camera</span></a>
+<a class="text-primary/60 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">play_circle</span></a>
+</div>
+</div>
+<div class="flex flex-col"><h4 class="font-label-lg text-label-lg text-primary dark:text-on-tertiary-container mb-6 tracking-widest uppercase">Explore</h4><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">Mission &amp; Values</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">History &amp; Legacy</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">Pathways of Healing</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">Peace Knowledge Hub</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Contact Us</a></div>
+<div class="flex flex-col col-span-1 md:col-span-2">
+<h4 class="font-label-lg text-label-lg text-primary dark:text-on-tertiary-container mb-6 tracking-widest uppercase">Newsletter</h4>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container mb-6">Receive occasional reflections and updates on upcoming retreats.</p>
+<div class="flex flex-col sm:flex-row gap-4 border-b border-outline-variant/50 pb-2">
+<input class="bg-transparent border-none outline-none focus:ring-0 font-body-md text-primary w-full placeholder:text-outline p-0" placeholder="Your email address" type="email"/>
+<button class="font-label-lg text-label-lg text-secondary hover:text-primary transition-colors whitespace-nowrap uppercase tracking-widest">CONNECT</button>
+</div>
+<div class="mt-auto pt-12">
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container text-sm">© Vishva Niketan Peace Centre. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('main-nav');
+            if (window.scrollY > 100) {
+                nav.classList.add('scrolled-header');
+            } else {
+                nav.classList.remove('scrolled-header');
+            }
+        });
+
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('cinematic-reveal');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section h2, section p, section img, section .cinematic-reveal').forEach(el => {
+            if (!el.classList.contains('cinematic-reveal')) {
+                el.style.opacity = '0';
+                observer.observe(el);
+            } else {
+                observer.observe(el);
+            }
+        });
+    </script>
+</body></html>

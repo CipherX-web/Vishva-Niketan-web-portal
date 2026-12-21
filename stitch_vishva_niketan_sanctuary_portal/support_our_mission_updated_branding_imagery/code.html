@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Support Our Mission | Vishva Niketan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#785a19",
+                        "on-primary-fixed-variant": "#364c3c",
+                        "on-background": "#181d19",
+                        "tertiary-fixed-dim": "#c7c6c1",
+                        "surface-container": "#ebefe8",
+                        "primary-container": "#0a2012",
+                        "on-surface-subtle": "#737973",
+                        "secondary-container": "#fdd587",
+                        "inverse-surface": "#2d322d",
+                        "tertiary-fixed": "#e4e2dd",
+                        "on-tertiary-fixed-variant": "#464743",
+                        "outline-variant": "#c3c8c1",
+                        "surface-container-highest": "#dfe4dd",
+                        "on-error": "#ffffff",
+                        "surface-container-high": "#e5e9e2",
+                        "surface": "#f6fbf3",
+                        "on-tertiary-container": "#848480",
+                        "surface-container-low": "#f1f5ee",
+                        "outline": "#737972",
+                        "error-container": "#ffdad6",
+                        "on-primary-container": "#728a77",
+                        "inverse-primary": "#b4cdb8",
+                        "on-error-container": "#93000a",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#775a19",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#261900",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#5c4200",
+                        "surface-bright": "#f6fbf3",
+                        "primary-fixed-dim": "#b4cdb8",
+                        "secondary-fixed-dim": "#e8c176",
+                        "on-surface": "#181d19",
+                        "primary-fixed": "#cfe9d3",
+                        "surface-muted": "#efeded",
+                        "tertiary-container": "#1b1c19",
+                        "surface-tint": "#4d6452",
+                        "error": "#ba1a1a",
+                        "background": "#f6fbf3",
+                        "surface-dim": "#d7dbd4",
+                        "tertiary": "#000000",
+                        "secondary-fixed": "#ffdea3",
+                        "inverse-on-surface": "#eef2eb",
+                        "on-tertiary-fixed": "#1b1c19",
+                        "accent-gold": "#c5a059",
+                        "on-surface-variant": "#434843",
+                        "surface-variant": "#dfe4dd",
+                        "on-primary-fixed": "#0a2012",
+                        "surface-cream": "#FAF8F5",
+                        "primary": "#1C352D"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "gutter-md": "32px",
+                        "stack-md": "24px",
+                        "content-gap-v": "80px",
+                        "section-gap-v": "160px",
+                        "margin-page": "64px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "headline-sm": ["Playfair Display"],
+                        "label-lg": ["Inter"],
+                        "headline-lg-mobile": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "display-lg": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .luxury-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #c5a059, transparent);
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+        .accordion-active .accordion-content {
+            max-height: 500px;
+        }
+    </style>
+</head>
+<body class="bg-surface-cream text-on-surface selection:bg-accent-gold/30">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-page py-6 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md transition-all duration-300 ease-in-out">
+<div class="font-headline-sm text-headline-sm tracking-tighter text-primary dark:text-on-primary-fixed cursor-pointer"><img alt="Vishva Niketan Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCClHxclYRY1MKm4RE4A5KjdfKAf5R92fOLSImaMabKVnWNWViK68kswgYXyas6iu9Bw_YPkl9NQ6L4UqZReQE6Sl4rswO4oll-rKqSITY25MoE0g424xFXQIscQ87zQp0HfUqKGXwtf0BtdCKq8ASA22DlnAuQ0VgsTgD7LqJNJPNum8zEUaaNwsr-pA4bvKDUaH3ClFJpaTu31ABY2STBVKT9fC7QTOAm7IMVMisDFin01jKlHshuGmANC2Mo8LyOq5Q--UoFDVz1"/></div>
+<div class="hidden md:flex gap-gutter-md items-center">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Home</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">About Us</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Programmes</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Accommodation &amp; Facilities</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Resources</a>
+<a class="font-label-lg text-label-lg text-secondary dark:text-secondary-fixed border-b border-secondary dark:border-secondary-fixed pb-1" href="#">Donate</a>
+</div>
+<div>
+<div class="flex items-center gap-4"><button class="bg-secondary text-on-secondary font-label-lg text-label-lg px-6 py-3 rounded-sm hover:opacity-80 transition-opacity uppercase tracking-widest">Submit a Booking Inquiry</button></div>
+</div>
+</nav>
+<main class="pt-24">
+<!-- Page Title Banner -->
+<section class="max-w-4xl mx-auto text-center px-margin-page pt-section-gap-v pb-content-gap-v">
+<h1 class="font-display-lg text-display-lg text-primary mb-stack-md">Support Our Mission</h1>
+<p class="font-body-lg text-body-lg text-on-surface-subtle max-w-2xl mx-auto">
+                Facilitate a meaningful contribution to preserve a legacy of spiritual awakening, peacebuilding, and community healing.
+            </p>
+<div class="mt-stack-md flex justify-center">
+<img alt="Offering Hands" class="w-16 h-16 opacity-60" src="https://lh3.googleusercontent.com/aida/AP1WRLsQQ6Zlec_lHFMMh-a-xFMQwavM-vTF1eDLm5-L0bpCZpLJd4mZDLRl7oOPM2D-Bg6nP5iw-cjP-C3mC8ehOFWDlW2TliTvqL1_jjq2MOyLb_TtZwbU_yMBAeUkgqNR5Sj1TVVhTNWP_S6iKExfzlUy9Az1EGxDQXi__vn7DUyApA3pHcQ8SesSGqv-pJnMT-MelZ_qkkohjLBF030_fFhCPSrbsnE7vtziTyKvep1w7-os8eUUeEWBxjQI"/>
+</div>
+</section>
+<!-- Historical Context -->
+<section class="max-w-5xl mx-auto px-margin-page py-content-gap-v">
+<div class="luxury-divider w-full mb-stack-md"></div>
+<div class="text-center py-stack-md">
+<h2 class="font-headline-lg text-headline-lg text-primary mb-stack-md">The A. T. Ariyaratne Charitable Trust</h2>
+<div class="max-w-3xl mx-auto">
+<p class="font-body-lg text-body-lg leading-relaxed italic text-on-surface-variant">
+                        "The International Peace Center (Vishva Niketan) is primarily supported by the A. T. Ariyaratne Charitable Trust. This trust was established to ensure that the vision of Sarvodaya's founder remains a perpetual light for future generations, funding initiatives that promote harmony across all boundaries."
+                    </p>
+</div>
+</div>
+<div class="luxury-divider w-full mt-stack-md"></div>
+</section>
+<!-- Image Break -->
+<section class="max-w-7xl mx-auto px-margin-page py-content-gap-v">
+<div class="relative overflow-hidden aspect-[1.94] group">
+<img alt="Lush, peaceful landscape at Vishva Niketan" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD99X0QR4kWj42jlDSkL0Qbes_8UyvM4SJ9uLHtZRV2C7JKSZ65DUJf7KzLJ5hJPZMvXV8uAfB9ZMnURqjhZ04N82kfaZabiRxqccQHH0fVeMJFOckGqilWssj58CE00ix3BPy8PQxzE1xA74-O4odlwHFa8sv1mSLSblueoA8NLIWmacxtvQg3FyGxktHHV_fIyzAtHQFSuxrQpPBPOFM56HQPvcCzFHrUaUq8Sppi7y2Qr8YaFdCwn0QxH8eyO1bHYoQaWtV6v7vP"/>
+<div class="absolute inset-0 bg-primary/20 pointer-events-none"></div>
+</div>
+</section>
+<!-- Operational Accord -->
+<section class="max-w-5xl mx-auto px-margin-page py-content-gap-v">
+<div class="bg-surface-container-low p-12 md:p-16 border-l-4 border-accent-gold">
+<h3 class="font-headline-sm text-headline-sm text-primary uppercase tracking-widest mb-stack-md">Our Principle of Self-Reliance &amp; Capital Preservation</h3>
+<p class="font-body-lg text-body-lg text-on-surface leading-loose">
+                    In alignment with our values of sustainability, we adhere to a strict financial protocol: <span class="font-semibold text-primary">75% of the annual interest</span> earned by the trust is directed toward our peace-building programs and operational upkeep, while the remaining <span class="font-semibold text-primary">25% is reinvested</span> back into the capital fund. This ensures the long-term growth and resilience of the center's mission.
+                </p>
+</div>
+</section>
+<!-- Secure Transaction Accordion -->
+<section class="max-w-4xl mx-auto px-margin-page py-content-gap-v">
+<div class="bg-primary text-on-primary-container p-8 md:p-12">
+<div class="flex justify-between items-center cursor-pointer group" onclick="toggleAccordion(this)">
+<h2 class="font-headline-md text-headline-md text-white">Direct Bank-Wire Transfer Instructions</h2>
+<span class="material-symbols-outlined text-white transition-transform duration-300" id="accordion-icon">expand_more</span>
+</div>
+<div class="accordion-content mt-8 border-t border-white/20 pt-8" id="accordion-body">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-y-6 gap-x-12">
+<div class="border-b border-white/10 pb-4">
+<p class="font-label-lg text-label-lg uppercase tracking-tighter opacity-70 mb-1">Bank Name</p>
+<p class="font-headline-sm text-headline-sm text-white">Bank of Ceylon</p>
+</div>
+<div class="border-b border-white/10 pb-4">
+<p class="font-label-lg text-label-lg uppercase tracking-tighter opacity-70 mb-1">Account Name</p>
+<p class="font-headline-sm text-headline-sm text-white">A. T. Ariyaratne Charitable Trust</p>
+</div>
+<div class="border-b border-white/10 pb-4">
+<p class="font-label-lg text-label-lg uppercase tracking-tighter opacity-70 mb-1">Account Number</p>
+<p class="font-headline-sm text-headline-sm text-white">0000 8923 1142</p>
+</div>
+<div class="border-b border-white/10 pb-4">
+<p class="font-label-lg text-label-lg uppercase tracking-tighter opacity-70 mb-1">Swift Code</p>
+<p class="font-headline-sm text-headline-sm text-white">BCEY LKLX</p>
+</div>
+<div class="col-span-full border-b border-white/10 pb-4">
+<p class="font-label-lg text-label-lg uppercase tracking-tighter opacity-70 mb-1">Branch</p>
+<p class="font-headline-sm text-headline-sm text-white">Corporate Branch, Colombo 01</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA -->
+<section class="max-w-4xl mx-auto text-center px-margin-page py-section-gap-v">
+<p class="font-body-md text-body-md text-on-surface-subtle mb-stack-md uppercase tracking-[0.2em]">Ready to make an impact?</p>
+<button class="inline-block px-12 py-5 bg-accent-gold text-on-primary font-label-lg text-label-lg uppercase tracking-widest hover:bg-on-secondary-container transition-all duration-500 shadow-xl shadow-accent-gold/10">
+                [ Contribute to the Mission ]
+            </button>
+<p class="mt-stack-md font-body-md text-body-md text-on-surface-subtle italic">
+                A receipt will be issued for all contributions.
+            </p>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-margin-page py-section-gap-v grid grid-cols-1 md:grid-cols-4 gap-gutter-md bg-surface-container-low dark:bg-tertiary">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-on-tertiary-container mb-6">Vishva Niketan</span>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container mb-8 max-w-xs">Pinnacle of Awakening and Healing for All – From Self to Society to Earth.</p>
+<div class="flex space-x-4 mt-auto">
+<a class="text-primary/60 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">language</span></a>
+<a class="text-primary/60 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">photo_camera</span></a>
+<a class="text-primary/60 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">play_circle</span></a>
+</div>
+</div>
+<div class="flex flex-col"><h4 class="font-label-lg text-label-lg text-primary dark:text-on-tertiary-container mb-6 tracking-widest uppercase">Explore</h4><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">Mission &amp; Values</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">History &amp; Legacy</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">Pathways of Healing</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">Peace Knowledge Hub</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Contact Us</a></div>
+<div class="flex flex-col col-span-1 md:col-span-2">
+<h4 class="font-label-lg text-label-lg text-primary dark:text-on-tertiary-container mb-6 tracking-widest uppercase">Newsletter</h4>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container mb-6">Receive occasional reflections and updates on upcoming retreats.</p>
+<div class="flex flex-col sm:flex-row gap-4 border-b border-outline-variant/50 pb-2">
+<input class="bg-transparent border-none outline-none focus:ring-0 font-body-md text-primary w-full placeholder:text-outline p-0" placeholder="Your email address" type="email"/>
+<button class="font-label-lg text-label-lg text-secondary hover:text-primary transition-colors whitespace-nowrap uppercase tracking-widest">CONNECT</button>
+</div>
+<div class="mt-auto pt-12">
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container text-sm">© Vishva Niketan Peace Centre. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+        function toggleAccordion(element) {
+            const container = element.parentElement;
+            const body = document.getElementById('accordion-body');
+            const icon = document.getElementById('accordion-icon');
+            
+            if (body.style.maxHeight && body.style.maxHeight !== '0px') {
+                body.style.maxHeight = '0px';
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                body.style.maxHeight = body.scrollHeight + 'px';
+                icon.style.transform = 'rotate(180deg)';
+            }
+        }
+
+        // Initialize accordion as closed
+        document.addEventListener('DOMContentLoaded', () => {
+            const body = document.getElementById('accordion-body');
+            body.style.maxHeight = '0px';
+        });
+    </script>
+</body></html>

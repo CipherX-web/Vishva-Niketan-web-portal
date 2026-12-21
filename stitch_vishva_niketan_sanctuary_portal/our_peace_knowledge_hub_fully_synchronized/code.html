@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Our Peace Knowledge Hub | Vishva Niketan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&amp;family=Playfair+Display:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .sepia-overlay {
+            background: linear-gradient(rgba(6, 27, 14, 0.4), rgba(6, 27, 14, 0.6)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuAethzFYCa--GPSI-ijvGFFnnqOD8dJkNRxWMFb0xesubHR5zytq5cBMjsQtcRrtvVam_O7TeJtxXr_5AjUIZb9MkvSRsfxuxqHKCXPxhn2n_j1vBLYLybT_na-S2leKW5m2KokpYBU6vEA2XRyP8ulEX4C-bfvxsmwpZqxroZqJA6altI3G67EV7nLxJe_3b5EiF43oCLYnVEjD6eJ8bjjZadKswTw_a916ARsRRH_ucpBvRklycjOSg6tpund6t-TxJB0la7Hh1Kh');
+            background-size: cover;
+            background-position: center;
+        }
+        .glass-card {
+            backdrop-filter: blur(8px);
+            background: rgba(251, 249, 248, 0.9);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary": "#ffffff",
+                        "surface-container": "#efeded",
+                        "primary-fixed-dim": "#b4cdb8",
+                        "tertiary-fixed-dim": "#c7c6c1",
+                        "outline": "#737973",
+                        "on-primary": "#ffffff",
+                        "surface-container-high": "#e9e8e7",
+                        "on-surface": "#1b1c1c",
+                        "surface-tint": "#4d6452",
+                        "on-tertiary-fixed": "#1b1c19",
+                        "surface-variant": "#e3e2e2",
+                        "on-background": "#1b1c1c",
+                        "outline-variant": "#c3c8c1",
+                        "on-secondary-fixed-variant": "#5c4200",
+                        "on-error": "#ffffff",
+                        "secondary": "#775a19",
+                        "primary-container": "#1b3022",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#364c3c",
+                        "surface-dim": "#dbdad9",
+                        "on-primary-container": "#819986",
+                        "tertiary-container": "#2b2c29",
+                        "secondary-fixed-dim": "#e8c176",
+                        "tertiary-fixed": "#e4e2dd",
+                        "background": "#fbf9f8",
+                        "surface-bright": "#fbf9f8",
+                        "on-primary-fixed": "#0a2012",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-tertiary-container": "#93938e",
+                        "on-secondary-fixed": "#261900",
+                        "on-secondary-container": "#785a19",
+                        "inverse-surface": "#303030",
+                        "surface-container-low": "#f5f3f3",
+                        "error-container": "#ffdad6",
+                        "error": "#ba1a1a",
+                        "secondary-container": "#fdd587",
+                        "primary": "#061b0e",
+                        "on-surface-variant": "#434843",
+                        "primary-fixed": "#cfe9d3",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#b4cdb8",
+                        "on-tertiary-fixed-variant": "#464743",
+                        "secondary-fixed": "#ffdea3",
+                        "surface": "#fbf9f8",
+                        "tertiary": "#171815",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e3e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "section-gap-v": "160px",
+                        "content-gap-v": "80px",
+                        "gutter-md": "32px",
+                        "stack-md": "24px",
+                        "margin-page": "64px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Playfair Display"],
+                        "headline-lg": ["Playfair Display"],
+                        "headline-sm": ["Playfair Display"],
+                        "label-lg": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["Inter"],
+                        "headline-lg-mobile": ["Playfair Display"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                        "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-page py-6 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md transition-all duration-300 ease-in-out">
+<div class="font-headline-sm text-headline-sm tracking-tighter text-primary dark:text-on-primary-fixed cursor-pointer"><img alt="Vishva Niketan Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCClHxclYRY1MKm4RE4A5KjdfKAf5R92fOLSImaMabKVnWNWViK68kswgYXyas6iu9Bw_YPkl9NQ6L4UqZReQE6Sl4rswO4oll-rKqSITY25MoE0g424xFXQIscQ87zQp0HfUqKGXwtf0BtdCKq8ASA22DlnAuQ0VgsTgD7LqJNJPNum8zEUaaNwsr-pA4bvKDUaH3ClFJpaTu31ABY2STBVKT9fC7QTOAm7IMVMisDFin01jKlHshuGmANC2Mo8LyOq5Q--UoFDVz1"/></div>
+<div class="hidden md:flex gap-gutter-md items-center">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Home</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">About Us</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Programmes</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Accommodation &amp; Facilities</a>
+<a class="font-label-lg text-label-lg text-secondary dark:text-secondary-fixed border-b border-secondary dark:border-secondary-fixed pb-1" href="#">Resources</a>
+</div>
+<div>
+<div class="flex items-center gap-4"><button class="bg-secondary text-on-secondary font-label-lg text-label-lg px-6 py-3 rounded-sm hover:opacity-80 transition-opacity uppercase tracking-widest">Submit a Booking Inquiry</button><button class="text-secondary font-label-lg text-label-lg px-4 py-3 hover:text-primary transition-colors uppercase tracking-widest">Donate</button></div>
+</div>
+</nav>
+<main>
+<!-- Section 1: Cinematic Banner -->
+<header class="relative w-full h-[85vh] flex items-center overflow-hidden">
+<div class="absolute inset-0 sepia-overlay z-0 scale-105"></div>
+<div class="relative z-10 px-margin-page max-w-[1440px] mx-auto w-full">
+<div class="max-w-4xl space-y-stack-md animate-fade-in">
+<h1 class="font-display-lg text-display-lg text-surface-container-lowest leading-tight">
+                        Our Peace Knowledge Hub
+                    </h1>
+<p class="font-body-lg text-body-lg text-surface-container-high/90 max-w-2xl leading-relaxed">
+                        Preserving and transmitting the intellectual legacy, historical memory, and universal spiritual philosophy of Dr. A.T. Ariyaratne and the Sarvodaya movement across generations.
+                    </p>
+</div>
+</div>
+</header>
+<!-- Section 2: Mobile Exhibition -->
+<section class="py-section-gap-v px-margin-page max-w-[1440px] mx-auto transition-all duration-1000 ease-out opacity-100">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-center">
+<div class="lg:col-span-7 group overflow-hidden rounded-xl bg-surface-container shadow-lg transition-transform duration-700 hover:shadow-xl">
+<img alt="Curated Exhibition" class="w-full aspect-[2.37] object-cover transition-transform duration-1000 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXgYp00F40H2V0acF3qcUbG_fwXTRVfEujteJrSN833-MgMbPLEGPgVqlbdIH7kV6-RepZAfLxaYDGBLWj6L3vE1Q11yC4qitKBDUl-LS1ME-7RqIvps3-Wx2ylbwVG703BZ1XxZgtQSB7KM_ZO1DwoSz9TiXlRLyV7gTucXHbBdcZ4wlNwhdCIcsprqxZbFqlpSmc4e0rYZ_eecrtqRMnVCHTczkmvFM7gs9PgS6HjBcie-kCJ24QcGaSbIuuFJnGufCGOKHnx0up"/>
+</div>
+<div class="lg:col-span-5 space-y-stack-md lg:pl-12">
+<span class="font-label-lg text-label-lg text-secondary tracking-widest uppercase">Legacy in Vision</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">‘Astounding Vision of Luminary’ Curated Exhibition</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                        A mobile, immersive journey through the life and evolutionary vision of Dr. A.T. Ariyaratne. This curated exhibition serves as a physical bridge between historical milestones of non-violence and the future of social awakening.
+                    </p>
+<div class="pt-stack-md space-y-4">
+<p class="font-label-lg text-label-lg text-primary">Core Focus Groups &amp; Engagement:</p>
+<div class="flex flex-wrap gap-3">
+<span class="px-4 py-2 bg-surface-container-high rounded-full font-label-lg text-[12px] text-on-surface-variant">School Children</span>
+<span class="px-4 py-2 bg-surface-container-high rounded-full font-label-lg text-[12px] text-on-surface-variant">Families</span>
+<span class="px-4 py-2 bg-surface-container-high rounded-full font-label-lg text-[12px] text-on-surface-variant">University Students</span>
+<span class="px-4 py-2 bg-surface-container-high rounded-full font-label-lg text-[12px] text-on-surface-variant">Professionals</span>
+</div>
+<div class="flex items-start gap-3 pt-2">
+<span class="material-symbols-outlined text-secondary">psychology</span>
+<p class="font-body-md text-body-md italic text-on-surface-variant">Interactive activities and facilitated discussions designed to foster deep reflection.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Dual Institutional Wings -->
+<section class="bg-surface-container-low py-section-gap-v overflow-hidden transition-all duration-1000 ease-out opacity-100">
+<div class="px-margin-page max-w-[1440px] mx-auto">
+<div class="text-center mb-content-gap-v max-w-2xl mx-auto space-y-4">
+<h2 class="font-headline-lg text-headline-lg text-primary">Centers of Wisdom</h2>
+<div class="h-px w-24 bg-secondary mx-auto"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+<!-- Card 1: Museum -->
+<div class="bg-surface-container-lowest p-12 rounded-xl border border-outline-variant/20 shadow-sm hover:shadow-md transition-shadow group">
+<div class="flex justify-between items-start mb-8">
+<h3 class="font-headline-md text-headline-md text-primary group-hover:text-secondary transition-colors">‘Ariyaabhimanee’ Peace Museum</h3>
+<span class="material-symbols-outlined text-4xl text-primary-fixed-dim">museum</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-10 leading-relaxed">
+                            Chronicle of a lifetime dedicated to the 'Sarva Udaya' (Awakening of All). The museum preserves artifacts, letters, and visual records of global humanitarian efforts.
+                        </p>
+<div class="space-y-4">
+<h4 class="font-label-lg text-label-lg text-primary uppercase tracking-tighter">Distinguished Global Honors</h4>
+<ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-on-surface-variant font-body-md text-sm">
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> Ramon Magsaysay</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> King Baudouin</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> Niwano Peace Prize</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> Mahatma Gandhi Award</li>
+<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 bg-secondary rounded-full"></span> Sri Lankabhimanya</li>
+</ul>
+</div>
+</div>
+<!-- Card 2: Library -->
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant/20 shadow-sm hover:shadow-md transition-shadow overflow-hidden flex flex-col">
+<div class="relative h-48 overflow-hidden">
+<img alt="Peace Library Interior" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7hS7wk5nYbFgo70n9qpm573BcKsBWMghBO7xPj7dQJVOGNS1FLH0mYw7GuYFWJWLmYinfCK89jMp2Xxw2M_Znop_4cxc0Tu04_6olxQ0PkfREncdYx1qHqVDtlSGiinzCQDKBRBcSk6beuaW3_wINBt9is4FTiM4yI3ftwpqJh9VeK8S3OjtUkMwOY-bj71hQEFLVDjtREY3obY17k_z2ZbbvjTFbjsrastIYNZxZX_mQAon3I3e3xV-j4JpfTwAo5rp_61pbxY3S"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest via-transparent"></div>
+</div>
+<div class="p-12 pt-4 flex-grow">
+<div class="flex justify-between items-start mb-6">
+<h3 class="font-headline-md text-headline-md text-primary">‘Ahinsa’ Peace Library</h3>
+<span class="material-symbols-outlined text-4xl text-primary-fixed-dim">menu_book</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                                A repository of over 4,000 volumes encompassing world religions, peace studies, and social science. Housing a special donation from the Martin Luther King Peace Library.
+                            </p>
+<div class="bg-primary-container p-6 rounded-lg text-on-primary-container">
+<p class="font-label-lg text-label-lg flex items-center gap-2">
+<span class="material-symbols-outlined">collections_bookmark</span>
+                                    Sinhala Tripitaka Collection
+                                </p>
+<p class="text-xs mt-2 opacity-80">Full canonical texts preserved for scholarly research and spiritual inquiry.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Sarva Udaya Archives -->
+<section class="relative min-h-[600px] flex items-center justify-end transition-all duration-1000 ease-out opacity-100">
+<div class="absolute inset-0 z-0">
+<img alt="Aerial view of the sanctuary" class="w-full h-full object-cover grayscale-[30%] brightness-75" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtXS0h5J4rU-uYLflyxbt-grTydaSQ38az4jb4zX_CvfRtjY2OXtHjpZwh6ncjXHTG72CMRbSQXtlfCUwtwC7xZTYQspQIYB_weTkiB8-dH9YB2dFWN4Lqi6fVjIzIr3X6bGD3Ls6Jd97sKtNRJnDo-ygcnQNoFa3iPWmHyZHfPTqq247hdAWVhn5nyLiZjGr2PIy9QFEuj9JMR8A2gqQCjH4gGcNbsX7Nt25e2XmdETiwq6gWQJUZ49ILYIAiAEdrjBQ3Ve4M6t-U"/>
+</div>
+<div class="relative z-10 px-margin-page max-w-[1440px] mx-auto w-full flex justify-end">
+<div class="glass-card p-12 lg:p-16 max-w-xl rounded-xl border border-white/20 shadow-2xl space-y-8 backdrop-blur-xl">
+<div class="space-y-4">
+<span class="font-label-lg text-label-lg text-secondary tracking-widest uppercase">The Repository</span>
+<h2 class="font-headline-lg text-headline-lg text-primary">‘Sarva Udaya’ Historical Archives</h2>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                            A meticulously organized chronological classification of the movement's journey. From field reports of the earliest village awakenings to global diplomatic correspondence, our archives offer an unparalleled window into grassroots social evolution.
+                        </p>
+</div>
+<div class="bg-primary p-8 rounded-xl space-y-6">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-primary-container rounded-lg">
+<span class="material-symbols-outlined text-on-primary-container text-3xl">public</span>
+</div>
+<div>
+<h4 class="text-on-primary font-headline-sm text-lg">‘Portal to the Mind’</h4>
+<p class="text-primary-fixed-dim text-sm font-label-lg">Digital Archives</p>
+</div>
+</div>
+<p class="text-on-primary/70 text-sm leading-relaxed">
+                            Access a vast digitized collection of photographs, historical reports, and rare documentation hosted on our global partner repository.
+                        </p>
+<a class="block w-full bg-secondary text-on-secondary text-center py-4 rounded-lg font-label-lg hover:bg-secondary-container hover:text-on-secondary-container transition-all" href="https://archive.org" target="_blank">
+                            Access External Digital Archives via Archive.org
+                        </a>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA / Engagement -->
+<section class="py-section-gap-v px-margin-page max-w-[1440px] mx-auto text-center transition-all duration-1000 ease-out opacity-100">
+<div class="max-w-3xl mx-auto space-y-stack-md">
+<h3 class="font-headline-md text-headline-md text-primary">Contribute to the Legacy</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                    We welcome researchers, students, and practitioners to engage with our collections. Whether you are conducting academic research or seeking personal spiritual growth, our doors are open.
+                </p>
+<div class="pt-6 flex flex-col sm:flex-row justify-center gap-6">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-full font-label-lg hover:opacity-90 transition-all">
+                        Inquire for Research Access
+                    </button>
+<button class="border-2 border-secondary text-secondary px-8 py-4 rounded-full font-label-lg hover:bg-secondary/5 transition-all">
+                        Donate to Preservation
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-margin-page py-section-gap-v grid grid-cols-1 md:grid-cols-4 gap-gutter-md bg-surface-container-low dark:bg-tertiary">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-on-tertiary-container mb-6">Vishva Niketan</span>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container mb-8 max-w-xs">Pinnacle of Awakening and Healing for All – From Self to Society to Earth.</p>
+<div class="flex space-x-4 mt-auto">
+<a class="text-primary/60 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="language">language</span></a>
+<a class="text-primary/60 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="photo_camera">photo_camera</span></a>
+<a class="text-primary/60 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined" data-icon="play_circle">play_circle</span></a>
+</div>
+</div>
+<div class="flex flex-col"><h4 class="font-label-lg text-label-lg text-primary dark:text-on-tertiary-container mb-6 tracking-widest uppercase">Explore</h4><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">Mission &amp; Values</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">History &amp; Legacy</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">Pathways of Healing</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">Peace Knowledge Hub</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Contact Us</a></div>
+<div class="flex flex-col col-span-1 md:col-span-2">
+<h4 class="font-label-lg text-label-lg text-primary dark:text-on-tertiary-container mb-6 tracking-widest uppercase">Newsletter</h4>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container mb-6">Receive occasional reflections and updates on upcoming retreats.</p>
+<div class="flex flex-col sm:flex-row gap-4 border-b border-outline-variant/50 pb-2">
+<input class="bg-transparent border-none outline-none focus:ring-0 font-body-md text-primary w-full placeholder:text-outline p-0" placeholder="Your email address" type="email"/>
+<button class="font-label-lg text-label-lg text-secondary hover:text-primary transition-colors whitespace-nowrap uppercase tracking-widest">CONNECT</button>
+</div>
+<div class="mt-auto pt-12">
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container text-sm">© Vishva Niketan Peace Centre. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+        // Simple scroll animation for headers
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-1000', 'ease-out', 'opacity-0', 'translate-y-10');
+            observer.observe(section);
+        });
+    </script>
+</body></html>

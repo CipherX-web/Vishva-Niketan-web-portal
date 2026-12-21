@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Programmes &amp; Healing Pathways | Vishva Niketan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f5f3f3",
+                    "inverse-surface": "#303030",
+                    "secondary": "#775a19",
+                    "primary": "#061b0e",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#b4cdb8",
+                    "surface-bright": "#fbf9f8",
+                    "tertiary-fixed-dim": "#c7c6c1",
+                    "primary-container": "#1b3022",
+                    "on-surface-variant": "#434843",
+                    "on-error-container": "#93000a",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-container": "#785a19",
+                    "surface-container-high": "#eae8e7",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#4d6452",
+                    "on-secondary-fixed": "#261900",
+                    "secondary-fixed": "#ffdea3",
+                    "outline": "#737973",
+                    "on-surface": "#1b1c1c",
+                    "inverse-on-surface": "#f2f0f0",
+                    "surface-variant": "#e3e2e2",
+                    "tertiary-fixed": "#e4e2dd",
+                    "on-primary-container": "#819985",
+                    "surface-container-highest": "#e3e2e2",
+                    "surface": "#fbf9f8",
+                    "background": "#fbf9f8",
+                    "surface-dim": "#dbdad9",
+                    "on-tertiary-container": "#93938e",
+                    "surface-container": "#efeded",
+                    "on-tertiary-fixed": "#1b1c19",
+                    "on-error": "#ffffff",
+                    "secondary-container": "#fdd587",
+                    "tertiary-container": "#2b2c29",
+                    "on-primary": "#ffffff",
+                    "inverse-primary": "#b4cdb8",
+                    "on-secondary-fixed-variant": "#5c4200",
+                    "outline-variant": "#c3c8c1",
+                    "secondary-fixed-dim": "#e8c176",
+                    "on-primary-fixed": "#0a2012",
+                    "on-tertiary": "#ffffff",
+                    "on-background": "#1b1c1c",
+                    "tertiary": "#171815",
+                    "on-tertiary-fixed-variant": "#464743",
+                    "on-primary-fixed-variant": "#364c3c",
+                    "primary-fixed": "#cfe9d3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "stack-sm": "12px",
+                    "content-gap-v": "80px",
+                    "stack-md": "24px",
+                    "margin-page": "64px",
+                    "gutter-md": "32px",
+                    "section-gap-v": "160px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "body-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "headline-sm": ["Playfair Display"],
+                    "headline-md": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "label-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            background-color: #FAF8F5; /* Forced Cream Background per prompt */
+            color: #333333; /* Forced Dark Gray body text per prompt */
+        }
+        .text-forest { color: #1C352D; } /* Forced Deep Forest Green per prompt */
+        .bg-burnt-gold { background-color: #775a19; } /* Secondary color from config */
+        .border-burnt-gold { border-color: #775a19; }
+    </style>
+</head>
+<body class="font-body-md text-body-md">
+<!-- TopNavBar -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-page py-6 bg-surface/80 dark:bg-surface-container/80 backdrop-blur-md transition-all duration-300 ease-in-out">
+<div class="font-headline-sm text-headline-sm tracking-tighter text-primary dark:text-on-primary-fixed cursor-pointer"><img alt="Vishva Niketan Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCClHxclYRY1MKm4RE4A5KjdfKAf5R92fOLSImaMabKVnWNWViK68kswgYXyas6iu9Bw_YPkl9NQ6L4UqZReQE6Sl4rswO4oll-rKqSITY25MoE0g424xFXQIscQ87zQp0HfUqKGXwtf0BtdCKq8ASA22DlnAuQ0VgsTgD7LqJNJPNum8zEUaaNwsr-pA4bvKDUaH3ClFJpaTu31ABY2STBVKT9fC7QTOAm7IMVMisDFin01jKlHshuGmANC2Mo8LyOq5Q--UoFDVz1"/></div>
+<div class="hidden md:flex gap-gutter-md items-center">
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Home</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">About Us</a>
+<a class="font-label-lg text-label-lg text-secondary dark:text-secondary-fixed border-b border-secondary dark:border-secondary-fixed pb-1" href="#">Programmes</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Accommodation &amp; Facilities</a>
+<a class="font-label-lg text-label-lg text-on-surface-variant dark:text-on-surface-variant hover:text-primary dark:hover:text-on-primary-fixed transition-colors" href="#">Resources</a>
+</div>
+<div>
+<div class="flex items-center gap-4"><button class="bg-secondary text-on-secondary font-label-lg text-label-lg px-6 py-3 rounded-sm hover:opacity-80 transition-opacity uppercase tracking-widest">Submit a Booking Inquiry</button><button class="text-secondary font-label-lg text-label-lg px-4 py-3 hover:text-primary transition-colors uppercase tracking-widest">Donate</button></div>
+</div>
+</nav>
+<main>
+<!-- 1. MAIN PAGE TITLE BANNER -->
+<section class="relative w-full h-[60vh] min-h-[500px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A cinematic, wide-angle landscape of a misty tropical forest at dawn, with soft morning sunlight filtering through ancient trees. The atmosphere is serene and deeply meditative, using a palette of muted forest greens and earthy creams. A mirror-like lake reflects the spiritual tranquility of the surrounding nature, creating a sense of vast, open reflection space perfectly aligned with Zen-inspired mindfulness." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB_LAdn5fHJmLXY4K9rkTPN5j0EKdlo923sdzw93hif47320SD6Atrq0sl0dRfggvUEpy6TlU4Zrs61RljqG5mcKXpiAVL1sFkFUVsLLufcbVvihoz2SaEEjutMJjsiDe1odSob5lxKoZkO2AUWWW4QsxLX4WYbp700noWBtdjjjWnHSKgvBJdXGDYWlu0ahtUQjlJ1p432lnZBTkYb-SNdnZBdXHLkxv4EvI505K59VzgAON5YpQIZs6MOsvzRkKrQLsXutHIDbrAX')"></div>
+<div class="absolute inset-0 bg-primary/20 backdrop-brightness-75"></div>
+<div class="relative z-10 text-center max-w-4xl px-margin-page">
+<h1 class="font-headline-lg text-headline-lg md:text-display-lg text-white mb-6">Pathways of Healing &amp; Awakening</h1>
+<div class="w-32 h-0.5 bg-secondary mx-auto mb-8"></div> <!-- Burnt Gold accent -->
+<p class="font-body-lg text-body-lg text-white/90 leading-relaxed">
+                    Explore our diverse range of spiritual retreats, professional stress-reduction courses, and transformative psychosocial healing initiatives grounded in the Sarvodaya philosophy.
+                </p>
+</div>
+</section>
+<!-- 2. CATEGORY SECTION 1 -->
+<section class="max-w-[1440px] mx-auto px-margin-page py-section-gap-v">
+<div class="mb-12">
+<h2 class="font-headline-md text-headline-md text-forest mb-4">1. Meditation &amp; Professional Retreats</h2>
+<div class="w-full h-px bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+<!-- Card 1 -->
+<div class="border border-outline-variant/20 p-8 flex flex-col items-start hover:shadow-lg transition-shadow duration-300 bg-surface-container-lowest">
+<h3 class="font-headline-sm text-headline-sm text-forest mb-2">3S Spiritual Retreats</h3>
+<img alt="Two hands offering" class="w-12 h-12 mb-6 opacity-80" src="https://lh3.googleusercontent.com/aida/AP1WRLsQQ6Zlec_lHFMMh-a-xFMQwavM-vTF1eDLm5-L0bpCZpLJd4mZDLRl7oOPM2D-Bg6nP5iw-cjP-C3mC8ehOFWDlW2TliTvqL1_jjq2MOyLb_TtZwbU_yMBAeUkgqNR5Sj1TVVhTNWP_S6iKExfzlUy9Az1EGxDQXi__vn7DUyApA3pHcQ8SesSGqv-pJnMT-MelZ_qkkohjLBF030_fFhCPSrbsnE7vtziTyKvep1w7-os8eUUeEWBxjQI"/>
+<p class="font-body-md text-body-md mb-8">Our signature stress-reduction and mindfulness programme. The retreat seeks to address modern life's imbalances by cultivating mindful awareness and restoring harmony across three deeply interconnected dimensions: Searching the Self, Serving Society, and Saving the Environment.</p>
+<div class="w-full h-48 bg-cover bg-center rounded-sm" data-alt="A minimalist indoor zen space featuring a clean wooden floor, a single woven yoga mat, and a meditation cushion. A small ceramic vase with a single lotus flower sits by a window where soft light pours in. The aesthetic is extremely clean and focused, emphasizing the '3S' philosophy of self-reflection and environmental harmony in a high-end spiritual retreat setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAU8R5HJ9uEhg5qaq_RYvkLhKJ00zXs1rwwFzz6Mzn2l9dSPFVjZb8QI4WYOKRokhNuAVKdSM3AuEB5Pkz8SxcJF3VBVrWM6AUJe6Zl1kHZctiCfayzB3HUDphXu61UsckLk6IxGHi6dWqx3BRP_ggqCJppSS9d-qpNCxrub3GsO52RLKztfqL1SVCxmxT0vyKV0ZhlxMt80TJgLRYwJlcV2boaXKla6FhDyUu87jGwV_7Bwt4n7BmIAjL69kBeO1u3oNkJADPdEXeP')"></div>
+</div>
+<!-- Card 2 -->
+<div class="border border-outline-variant/20 p-8 flex flex-col items-start hover:shadow-lg transition-shadow duration-300 bg-surface-container-lowest">
+<h3 class="font-headline-sm text-headline-sm text-forest mb-2">Art of Mindful Living</h3>
+<img alt="Two hands offering" class="w-12 h-12 mb-6 opacity-80" src="https://lh3.googleusercontent.com/aida/AP1WRLsQQ6Zlec_lHFMMh-a-xFMQwavM-vTF1eDLm5-L0bpCZpLJd4mZDLRl7oOPM2D-Bg6nP5iw-cjP-C3mC8ehOFWDlW2TliTvqL1_jjq2MOyLb_TtZwbU_yMBAeUkgqNR5Sj1TVVhTNWP_S6iKExfzlUy9Az1EGxDQXi__vn7DUyApA3pHcQ8SesSGqv-pJnMT-MelZ_qkkohjLBF030_fFhCPSrbsnE7vtziTyKvep1w7-os8eUUeEWBxjQI"/>
+<p class="font-body-md text-body-md mb-8">A signature mindfulness-based stress reduction programme exclusively designed for professionals... Integrates MBCT, MBSR, Mindful Forest Therapy, Mindful Yoga, Poetry, and Mindful Art Therapy.</p>
+<div class="w-full h-48 bg-cover bg-center rounded-sm" data-alt="A group of people in a soft-focus circle participating in a gentle movement or walking meditation through a lush, sun-dappled forest grove. The lighting is ethereal and warm, capturing the essence of 'Mindful Forest Therapy.' The participants wear neutral, organic cotton clothing, blending seamlessly into the natural, tranquil environment of the healing pathway." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCgaJ1_7RM8wZLYmr61t0bLymVP3qPNEa02Rgr-hjRtE69lRKltO6x0l5JwUwxbXaw8F4-17gH1FXVAMq8oGaTurh3U3kzafmW30WQcr-_lENATyBUZK1zbhPBG6nhXjCLChBkMGlFDag5xT7QJtqkh72dIw981H3i4bg3alz0RbxAEBlOBmP5szADE06LpBZhMef37yw9mQEh--WeK9kedVE2KNx_MGdJWOU3x6n-J36JGLHMMEFPjNgdk6F--573hiCGIO-lEreSs')"></div>
+</div>
+<!-- Card 3 -->
+<div class="md:col-span-2 border border-outline-variant/20 p-8 flex flex-col md:flex-row gap-8 items-center hover:shadow-lg transition-shadow duration-300 bg-surface-container-lowest">
+<div class="flex-1">
+<h3 class="font-headline-sm text-headline-sm text-forest mb-2">Spiritual Resources for Corporate Management</h3>
+<img alt="Two hands offering" class="w-12 h-12 mb-6 opacity-80" src="https://lh3.googleusercontent.com/aida/AP1WRLsQQ6Zlec_lHFMMh-a-xFMQwavM-vTF1eDLm5-L0bpCZpLJd4mZDLRl7oOPM2D-Bg6nP5iw-cjP-C3mC8ehOFWDlW2TliTvqL1_jjq2MOyLb_TtZwbU_yMBAeUkgqNR5Sj1TVVhTNWP_S6iKExfzlUy9Az1EGxDQXi__vn7DUyApA3pHcQ8SesSGqv-pJnMT-MelZ_qkkohjLBF030_fFhCPSrbsnE7vtziTyKvep1w7-os8eUUeEWBxjQI"/>
+<p class="font-body-md text-body-md">Designed for corporate leaders and professionals to cultivate self-awareness, emotional resilience, ethical leadership, and mindful decision-making. This pathway bridges ancient wisdom with modern executive needs, fostering a culture of compassion and clarity in high-pressure environments.</p>
+</div>
+<div class="w-full md:w-1/3 h-64 bg-cover bg-center rounded-sm" data-alt="A sophisticated executive boardroom setting reimagined with Zen principles: a large dark wood table, minimalist stone sculptures, and a backdrop of a serene garden seen through floor-to-ceiling glass. The lighting is professional yet soft, suggesting a space where corporate leadership meets deep spiritual reflection and ethical mindfulness." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDtmDtXUt4Bc8Nk4bezhdjsBD0lMFOrkflnIYjje97emAaX60PuyePrb6eIgaOUS9olMKjzkb_Nw_DRemFGtXQYQGGK6ZH8i6KlGuGSjxbsLfkpNJF_2BAZNe3XlwmLddbo-qbpx2WBc90B25UH7-o3Vd72rPIl70Xv-EBoTcMzp0cV_u2mTY5clfcUMCEHi1sNlEJtSPOW0Gv2KXT4Epvawu7fECSHGep2YWCHEIcotMm83fHn5INdDI7IHW2MmbZQIUEM271sghfd')"></div>
+</div>
+</div>
+</section>
+<!-- 3. CATEGORY SECTION 2 -->
+<section class="max-w-[1440px] mx-auto px-margin-page pb-section-gap-v">
+<div class="mb-12">
+<h2 class="font-headline-md text-headline-md text-forest mb-4">2. Psychosocial &amp; Psychospiritual Awakening Initiatives</h2>
+<div class="w-full h-px bg-outline-variant/30"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+<!-- Card 1 -->
+<div class="border border-outline-variant/20 p-8 flex flex-col items-start bg-surface-container-lowest">
+<h3 class="font-headline-sm text-headline-sm text-forest mb-2">Holistic Approach to Motherhood (HOAM)</h3>
+<img alt="Two hands offering" class="w-12 h-12 mb-6 opacity-80" src="https://lh3.googleusercontent.com/aida/AP1WRLsQQ6Zlec_lHFMMh-a-xFMQwavM-vTF1eDLm5-L0bpCZpLJd4mZDLRl7oOPM2D-Bg6nP5iw-cjP-C3mC8ehOFWDlW2TliTvqL1_jjq2MOyLb_TtZwbU_yMBAeUkgqNR5Sj1TVVhTNWP_S6iKExfzlUy9Az1EGxDQXi__vn7DUyApA3pHcQ8SesSGqv-pJnMT-MelZ_qkkohjLBF030_fFhCPSrbsnE7vtziTyKvep1w7-os8eUUeEWBxjQI"/>
+<p class="font-body-md text-body-md">Providing expectant and new mothers with spiritual and psychological tools for a conscious transition into motherhood. Emphasizing the sacred bond and mindful nurturing.</p>
+</div>
+<!-- Card 2 -->
+<div class="border border-outline-variant/20 p-8 flex flex-col items-start bg-surface-container-lowest">
+<h3 class="font-headline-sm text-headline-sm text-forest mb-2">Psycho-spiritual Healing for Adult Prison Inmates</h3>
+<img alt="Two hands offering" class="w-12 h-12 mb-6 opacity-80" src="https://lh3.googleusercontent.com/aida/AP1WRLsQQ6Zlec_lHFMMh-a-xFMQwavM-vTF1eDLm5-L0bpCZpLJd4mZDLRl7oOPM2D-Bg6nP5iw-cjP-C3mC8ehOFWDlW2TliTvqL1_jjq2MOyLb_TtZwbU_yMBAeUkgqNR5Sj1TVVhTNWP_S6iKExfzlUy9Az1EGxDQXi__vn7DUyApA3pHcQ8SesSGqv-pJnMT-MelZ_qkkohjLBF030_fFhCPSrbsnE7vtziTyKvep1w7-os8eUUeEWBxjQI"/>
+<p class="font-body-md text-body-md">A transformative program aimed at inner reform and emotional reconciliation, helping incarcerated individuals find peace and purpose through contemplative practices.</p>
+</div>
+<!-- Card 3 -->
+<div class="border border-outline-variant/20 p-8 flex flex-col items-start bg-surface-container-lowest">
+<h3 class="font-headline-sm text-headline-sm text-forest mb-2">Psycho-spiritual Healing for Youth in Conflict with the Law</h3>
+<img alt="Two hands offering" class="w-12 h-12 mb-6 opacity-80" src="https://lh3.googleusercontent.com/aida/AP1WRLsQQ6Zlec_lHFMMh-a-xFMQwavM-vTF1eDLm5-L0bpCZpLJd4mZDLRl7oOPM2D-Bg6nP5iw-cjP-C3mC8ehOFWDlW2TliTvqL1_jjq2MOyLb_TtZwbU_yMBAeUkgqNR5Sj1TVVhTNWP_S6iKExfzlUy9Az1EGxDQXi__vn7DUyApA3pHcQ8SesSGqv-pJnMT-MelZ_qkkohjLBF030_fFhCPSrbsnE7vtziTyKvep1w7-os8eUUeEWBxjQI"/>
+<p class="font-body-md text-body-md">Mentorship and healing pathways for young individuals, focusing on trauma recovery, identity rebuilding, and the cultivation of positive social values.</p>
+</div>
+<!-- Card 4 -->
+<div class="border border-outline-variant/20 p-8 flex flex-col items-start bg-surface-container-lowest">
+<h3 class="font-headline-sm text-headline-sm text-forest mb-2">Healing for Child Survivor-Victims of Violence</h3>
+<img alt="Two hands offering" class="w-12 h-12 mb-6 opacity-80" src="https://lh3.googleusercontent.com/aida/AP1WRLsQQ6Zlec_lHFMMh-a-xFMQwavM-vTF1eDLm5-L0bpCZpLJd4mZDLRl7oOPM2D-Bg6nP5iw-cjP-C3mC8ehOFWDlW2TliTvqL1_jjq2MOyLb_TtZwbU_yMBAeUkgqNR5Sj1TVVhTNWP_S6iKExfzlUy9Az1EGxDQXi__vn7DUyApA3pHcQ8SesSGqv-pJnMT-MelZ_qkkohjLBF030_fFhCPSrbsnE7vtziTyKvep1w7-os8eUUeEWBxjQI"/>
+<p class="font-body-md text-body-md mb-8">Specialized therapeutic care for children affected by trauma, using play, art, and gentle mindfulness to restore a sense of safety and wonder.</p>
+<div class="w-full h-48 bg-cover bg-center rounded-sm" data-alt="A cozy, sunlit room designed for group healing, with colorful cushions arranged in a circle on a plush cream rug. Soft light filters through linen curtains, and the shelves are lined with simple wooden toys and art supplies. The space feels protective and nurturing, designed for psychosocial recovery and child-focused therapy in a peaceful, garden-adjacent setting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCT7NKVnJ4gjHCLJKCi6hk5TUPo6cWaA7jZCoprdVjEHQ65LcRFNAD_9ecBqxcnldawtbY9BGVL3BCQxG51uorqJdtoA4jTJZz3BaM9XEkLCX78WjfBjOvyGpViIzjcwjPndPM0-SAZ7fek7enjmBziN0pBxELkWp2KzXC27paJmbP8EHAhyb1y9GVdvs06hnpvX1ID_W_CH59Og7kd-cPN-loNsE0PVeVCOlw9t1jTY9yXhBCtghurJDTkOEviChErUQ30PkiBZ7Kt')"></div>
+</div>
+</div>
+</section>
+<!-- 4. CALL TO ACTION BLOCK -->
+<section class="w-full bg-surface-container-high py-section-gap-v px-margin-page text-center">
+<div class="max-w-3xl mx-auto">
+<p class="font-headline-sm text-headline-sm italic text-forest mb-10 leading-relaxed">
+                    "Ready to step onto the path of inner awakening? Secure your place in an upcoming session or inquire about custom group scheduling."
+                </p>
+<button class="bg-secondary text-white px-10 py-4 font-label-lg text-label-lg uppercase tracking-widest hover:opacity-90 active:scale-95 transition-all shadow-md">
+                    Submit a Booking Inquiry
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-margin-page py-section-gap-v grid grid-cols-1 md:grid-cols-4 gap-gutter-md bg-surface-container-low dark:bg-tertiary">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary dark:text-on-tertiary-container mb-6">Vishva Niketan</span>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container mb-8 max-w-xs">Pinnacle of Awakening and Healing for All – From Self to Society to Earth.</p>
+<div class="flex space-x-4 mt-auto">
+<a class="text-primary/60 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">language</span></a>
+<a class="text-primary/60 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">photo_camera</span></a>
+<a class="text-primary/60 hover:text-secondary transition-colors" href="#"><span class="material-symbols-outlined">play_circle</span></a>
+</div>
+</div>
+<div class="flex flex-col"><h4 class="font-label-lg text-label-lg text-primary dark:text-on-tertiary-container mb-6 tracking-widest uppercase">Explore</h4><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">Mission &amp; Values</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">History &amp; Legacy</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">Pathways of Healing</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors mb-3" href="#">Peace Knowledge Hub</a><a class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container hover:text-secondary dark:hover:text-secondary-fixed transition-colors" href="#">Contact Us</a></div>
+<div class="flex flex-col col-span-1 md:col-span-2">
+<h4 class="font-label-lg text-label-lg text-primary dark:text-on-tertiary-container mb-6 tracking-widest uppercase">Newsletter</h4>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container mb-6">Receive occasional reflections and updates on upcoming retreats.</p>
+<div class="flex flex-col sm:flex-row gap-4 border-b border-outline-variant/50 pb-2">
+<input class="bg-transparent border-none outline-none focus:ring-0 font-body-md text-primary w-full placeholder:text-outline p-0" placeholder="Your email address" type="email"/>
+<button class="font-label-lg text-label-lg text-secondary hover:text-primary transition-colors whitespace-nowrap uppercase tracking-widest">CONNECT</button>
+</div>
+<div class="mt-auto pt-12">
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-on-tertiary-container text-sm">© Vishva Niketan Peace Centre. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interaction for cards
+        document.querySelectorAll('.hover\\:shadow-lg').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-4px)';
+                card.style.transition = 'all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body></html>

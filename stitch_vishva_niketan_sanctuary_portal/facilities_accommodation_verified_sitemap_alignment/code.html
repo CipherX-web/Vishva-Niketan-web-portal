@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dwellings &amp; Sacred Spaces | Vishva Niketan</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#b4cdb8",
+                    "on-error": "#ffffff",
+                    "surface-bright": "#fbf9f8",
+                    "tertiary-container": "#2b2c29",
+                    "surface-tint": "#4d6453",
+                    "secondary-fixed": "#ffdea5",
+                    "primary-container": "#1b3022",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "background": "#fbf9f8",
+                    "on-primary": "#ffffff",
+                    "secondary": "#775a19",
+                    "surface-container-high": "#eae8e7",
+                    "surface-container-highest": "#e4e2e2",
+                    "outline-variant": "#c3c8c1",
+                    "on-surface": "#1b1c1c",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#364c3c",
+                    "on-primary-container": "#819986",
+                    "primary": "#061b0e",
+                    "on-background": "#1b1c1c",
+                    "surface-container": "#efeded",
+                    "on-secondary-container": "#785a1a",
+                    "inverse-on-surface": "#f2f0f0",
+                    "secondary-container": "#fed488",
+                    "on-secondary-fixed": "#261900",
+                    "on-primary-fixed": "#0b2013",
+                    "on-tertiary-container": "#94938f",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed": "#d0e9d4",
+                    "outline": "#737973",
+                    "secondary-fixed-dim": "#e9c176",
+                    "on-tertiary-fixed-variant": "#474744",
+                    "error-container": "#ffdad6",
+                    "inverse-surface": "#303030",
+                    "error": "#ba1a1a",
+                    "tertiary": "#171815",
+                    "surface": "#fbf9f8",
+                    "on-surface-variant": "#434843",
+                    "on-tertiary-fixed": "#1b1c19",
+                    "tertiary-fixed": "#e4e2dd",
+                    "inverse-primary": "#b4cdb8",
+                    "on-secondary-fixed-variant": "#5d4201",
+                    "surface-dim": "#dbd9d9",
+                    "surface-container-low": "#f5f3f3",
+                    "surface-variant": "#e4e2e2",
+                    "tertiary-fixed-dim": "#c8c6c2"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "section-gap-v": "160px",
+                    "gutter-md": "32px",
+                    "margin-page": "64px",
+                    "stack-sm": "12px",
+                    "stack-md": "24px",
+                    "content-gap-v": "80px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Playfair Display"],
+                    "body-md": ["Inter"],
+                    "headline-md": ["Playfair Display"],
+                    "headline-sm": ["Playfair Display"],
+                    "body-lg": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "display-lg": ["Playfair Display"],
+                    "headline-lg": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["36px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "label-lg": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.1em", "fontWeight": "600"}],
+                    "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
+                    "headline-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .cinematic-mask {
+            mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+        }
+        .text-balance { text-wrap: balance; }
+        body { scroll-behavior: smooth; }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-secondary-container selection:text-on-secondary-container">
+<!-- TopNavBar Component (Updated to match Homepage) -->
+<nav class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-margin-page py-6 bg-surface/80 backdrop-blur-md transition-all duration-300 ease-in-out border-b border-outline-variant/10 shadow-sm"><div class="font-headline-sm text-headline-sm tracking-tighter text-primary cursor-pointer"><img alt="Vishva Niketan Logo" class="h-12 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC91Nh-5v_1OKi7TKdSXw6brVFo9vyB0rzOHRJMw62wElwM9gFQv9zj__ZRous7i1FngjEWyGo1Nslk4T2J6a535rgRvDnEswUiFpPHeX26nDyK_T45g2GunXETSmaEsYo4dTGUzKtYPJVFYhre4n5ptTNkJExR0CPwI7weThVtfqplE1_vVk4FvHij0IY3ruBh1JB9yJsKbeJuPVL14qBojTykARYdoDlbIjPacZAo5ec2AhkFuqYK3LPkDmHhNaJ6PRNd3QoVVp2M"/></div><div class="hidden md:flex gap-gutter-md items-center"><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Programmes</a><a class="font-label-lg text-label-lg text-secondary border-b border-secondary pb-1" href="#">Accommodation &amp; Facilities</a><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Resources</a></div><div class="flex items-center gap-4"><button class="bg-secondary text-on-secondary font-label-lg text-label-lg px-6 py-3 rounded-DEFAULT hover:opacity-80 transition-opacity">Submit a Booking Inquiry</button><a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" href="#">Donate</a></div></nav>
+<main>
+<!-- Hero Section (Updated with Home Style and Image_16) -->
+<header class="relative w-full h-[100vh] min-h-[800px] flex items-center justify-center overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBeQfwpbXWzubSxsLiNM6fhmaNhkObZdClfwMY6nzstZkaT5WrujWf97K8G1BiO9cggqWediCqhEnTFzmOdAJ8bwtyFhzeotLG5Wvsfta81wDfwIwqnwWZMwMgBncgjl4IhW4g8rdDrnpY53XEwzq2xlAJWK93df-r612rrYJve9h49fqYc7loZjDBclUsNKIBXHxNKSvlgx2eW9lDjqIA0laEmfg5D4hxDXjdl7lf8USOii4ZpRHIEQsqpQp7qq2pm7-zQSAtDQqYx');"></div>
+<div class="absolute inset-0 bg-primary/30 mix-blend-multiply"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-80"></div>
+<div class="relative z-10 flex flex-col items-center text-center px-margin-page max-w-5xl mt-20">
+<h1 class="font-display-lg text-display-lg md:text-[80px] text-white mb-stack-md leading-tight drop-shadow-lg text-balance">
+                    Dwellings &amp; Sacred Spaces
+                </h1>
+<p class="font-body-lg text-body-lg text-white/90 max-w-2xl mb-12 drop-shadow text-balance">
+                    Simple, peaceful accommodation designed to support silence, mindfulness, and deep retreat in harmony with the natural environment.
+                </p>
+</div>
+</header>
+<!-- Accommodation Overview Section -->
+<section class="py-section-gap-v px-6 md:px-margin-page max-w-[1440px] mx-auto">
+<div class="max-w-4xl mx-auto text-center">
+<div class="inline-flex items-center space-x-2 text-secondary mb-6">
+<span class="w-12 h-[1px] bg-secondary"></span>
+<span class="font-label-lg text-label-lg uppercase tracking-[0.2em]">Our Philosophy</span>
+<span class="w-12 h-[1px] bg-secondary"></span>
+</div>
+<p class="font-headline-md text-headline-md text-on-surface italic leading-relaxed text-balance">
+                    "The Vishva Niketan International Peace Centre offers simple and peaceful kuti-style accommodation designed to support silence, mindfulness, rest, and deep retreat experiences. Surrounded by nature and carefully maintained for privacy and tranquility, the residential spaces encourage reflection, meditation, and inner balance."
+                </p>
+</div>
+</section>
+<!-- The Brahma Vihara Kutis Section -->
+<section class="py-section-gap-v bg-surface-container-lowest relative overflow-hidden">
+<div class="px-6 md:px-margin-page max-w-[1440px] mx-auto relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-end mb-content-gap-v">
+<div class="max-w-2xl">
+<h2 class="font-headline-lg text-headline-lg mb-stack-sm">The Brahma Vihara Kutis</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Our four main kutis are named after the Four Sublime States in Buddhist philosophy, offering a sanctuary for mindful living.</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+<!-- Kuti 1 -->
+<div class="group border border-outline-variant/20 p-stack-md bg-white hover:shadow-lg transition-all duration-500"><div class="h-64 mb-6 overflow-hidden"><img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD1BfqtzHnoGDBUvyTojJfMaHJhWhLf-sBupRvNXPCFV_ZyBeXbNeIn3WDDr_g1Uue9hEZkR5lT9MWuXyOBVHEzhDWmuOrVzQbfShbgJKney2Ub8UN41MU3_xPP8eGERQREm7nCSSi79_x0bG67AvbCDewNiweWUAS3ETjw3WNNS_81sv-Ueik4lzQsbUltorsOZ36h9Ogw6SNgtRQc3_DVRODxMHs81SAu0ivn2AVN2jPFZs2laIJK0sBC0DX3IfWjnzAHwzYMr3E"/></div><h3 class="font-headline-sm text-headline-sm mb-4">Metta <span class="text-secondary font-body-md italic text-sm block">(Loving-kindness)</span></h3><ul class="font-body-md text-body-md text-on-surface-variant mb-6 space-y-1"><li>• Single Bed Non-A/C Configuration</li><li>• 4 Rooms (2 Beds Per Room)</li><li>• Courtyard &amp; Verandah Access</li></ul><div class="flex items-center text-secondary font-label-lg text-label-lg"><span class="material-symbols-outlined mr-2">nature_people</span><span>Garden View</span></div></div>
+<!-- Kuti 2 -->
+<div class="group border border-outline-variant/20 p-stack-md bg-white hover:shadow-lg transition-all duration-500"><div class="h-64 mb-6 overflow-hidden"><img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsdW_XCCC4ZeEA0AmP7HNP6l13ez2WhHuk6Q2t90IpgdggAldf_xlf4stopsgOfG4N171c9H0xuSErTbn11LzoThitg26Kt7tfcGlY6860bR4UnpQ7mRORYFO_biRii-eh-CX8DcrQp5-VgqmOBlF5Y8qoXTLyvPub4qotprP7rog88TXHNMfjsPTDUAjCNGhxi-cIRFxdw49TovhoggHOXNuDEOs9oEapIFZZIfsqx5pCCccQFSejrrif2CPGFgJyUd9EYHBioao"/></div><h3 class="font-headline-sm text-headline-sm mb-4">Karuna <span class="text-secondary font-body-md italic text-sm block">(Compassion)</span></h3><ul class="font-body-md text-body-md text-on-surface-variant mb-6 space-y-1"><li>• Single Bed with A/C &amp; Hot Water Available</li><li>• Single Bed Non-A/C Option</li><li>• Faces the Water Garden</li></ul><div class="flex items-center text-secondary font-label-lg text-label-lg"><span class="material-symbols-outlined mr-2">ac_unit</span><span>Optional Climate Control</span></div></div>
+<!-- Kuti 3 -->
+<div class="group border border-outline-variant/20 p-stack-md bg-white hover:shadow-lg transition-all duration-500"><div class="h-64 mb-6 overflow-hidden"><img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdoG0SzYVsGZRMATHNswLHjndlZfHBIDN7h_jUFEYEZWZX1xkgNOvQogfM9rMhxg9wQnmZMm7G3Hs_8VCBdE647PM2QplO7doIrvnrR_sh439X8GdMsc5a5-rFZPvH_pongQxLCfNN8B_YIMbDl2KNBBeHFNHKj-dQFXA_lDkcUM0YtRDIZxLmNHUJ5WFlLwG6VlUlAaZT-6RIO4v6MPj8A7ebIFhNrM_ylNlyNcujFtPCZUDMfSMifW0FglXKlE9_mKQGNuukU_U"/></div><h3 class="font-headline-sm text-headline-sm mb-4">Muditha <span class="text-secondary font-body-md italic text-sm block">(Altruistic Joy)</span></h3><ul class="font-body-md text-body-md text-on-surface-variant mb-6 space-y-1"><li>• Single Bed Non-A/C Configuration</li><li>• Shared Inner Courtyard</li><li>• Designed for Silence &amp; Reflection</li></ul><div class="flex items-center text-secondary font-label-lg text-label-lg"><span class="material-symbols-outlined mr-2">self_improvement</span><span>Silence Zone</span></div></div>
+<!-- Kuti 4 -->
+<div class="group border border-outline-variant/20 p-stack-md bg-white hover:shadow-lg transition-all duration-500"><div class="h-64 mb-6 overflow-hidden"><img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5lE37cFwD39dRzAUA-9O1zXkkby3kHyFIb4uaWUG2CQTJHot_9APNTtEnZ63W1rdW26WSNF45Fn3iMBeyNYvBWM7gPHYkUE87VaRz0-ZYQeFbpcMm5PJtBUchkvA5TSEttxUkpJGKSPkDOnQzbmfxtkf6Zenw4kndPCDamzG4p_LVT733ZjqKjSXZfkzgHS1X0JjusG88CKcj04JwKiWPU_QNbWUY2mDJFbINnt7pyjBJ7Sj9ael4_4ndnvQ_oQASuPBAPeX_mR8"/></div><h3 class="font-headline-sm text-headline-sm mb-4">Upekkha <span class="text-secondary font-body-md italic text-sm block">(Equanimity)</span></h3><ul class="font-body-md text-body-md text-on-surface-variant mb-6 space-y-1"><li>• Single Bed Non-A/C Configuration</li><li>• Verandah for Walking Meditation</li><li>• Contemplative Retreat Lifestyle</li></ul><div class="flex items-center text-secondary font-label-lg text-label-lg"><span class="material-symbols-outlined mr-2">directions_walk</span><span>Walking Path</span></div></div>
+</div>
+<div class="mt-12 pt-8 border-t border-outline-variant/20 text-center font-body-md text-on-surface-variant"><p>Total Kuti Capacity: 27 Participants. Canopy Beds: 20, Iron Beds with Mattresses: 6, Wooden Beds: 4.</p></div></div>
+<!-- Decorative Background -->
+<div class="absolute top-0 right-0 w-1/4 h-full opacity-5 pointer-events-none">
+<img alt="Background pattern" class="object-cover h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTtVCYgCdInfIUJ-HLfrQPXR-wxloxLcbx5YRGAhsdjzPVPGAaGO6iFOG1-KcrCTG08uZJOiw6k9IT0Fmhb-d0nQniV9lYKnji0KDQj7ugpo0OMIEOUyOP29uQY5jTgvYVmAZKs3ZlMHALVPw2caOAXaVQ1VKpEfs7PyqTrXIjB4_m0gr-b_CJLq3l0GjlyR7sGg6SEZi2D4k1E0DXNP4dZ-EyGgMweA0u6KmNVd2F3c_gfw--St62je5drrRMOJxPWhpokwNiALQ"/>
+</div>
+</section>
+<!-- Dormitory & Facilities Section (Asymmetric Bento) -->
+<section class="py-section-gap-v px-6 md:px-margin-page max-w-[1440px] mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+<!-- Group & Youth Dormitories -->
+<div class="lg:col-span-7 bg-primary-container text-on-primary p-12 md:p-16 rounded-xl flex flex-col justify-center"><span class="font-label-lg text-label-lg text-primary-fixed-dim uppercase tracking-[0.2em] mb-4">Communal Living</span><h2 class="font-headline-lg text-headline-lg mb-stack-md">Group &amp; Youth Dormitories</h2><p class="font-body-lg text-body-lg text-on-primary-container mb-8 max-w-xl">Equipped with Shared Washroom Facilities. Ideal for youth programmes, meditation retreats, workshops, and short-term residential group stays.</p><div class="grid grid-cols-2 gap-stack-md border-t border-outline-variant/20 pt-8"><div><p class="text-primary-fixed-dim font-label-lg text-label-lg mb-1">MALE DORMITORY</p><p class="text-2xl font-headline-sm">13 Beds</p></div><div><p class="text-primary-fixed-dim font-label-lg text-label-lg mb-1">FEMALE DORMITORY</p><p class="text-2xl font-headline-sm">12 Beds</p></div></div></div>
+<!-- Facility Image Card -->
+<div class="lg:col-span-5 h-[400px] lg:h-auto overflow-hidden rounded-xl">
+<img alt="Meditation Hall Interior" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBihVY6cCC48usg3Th9iqIM4MGFsG64FBuy2kkcs0KYzMH6WIoVrV9ein5aKfzIiSZuefASjJ-xA2dmSvs2rbqGwXsJdjbLDYtTxS2yB5TSn1TF-icCozn0M_yL8LpeK5W4uitvkhQk1J0OBy-lnqXhvkwlbQJxm7hd1sfq8gju0jZbnd2o4H2LvARgeQjsqWIRMXxtdPw2rXXhoSAJ-nNLA_uPkR8dCHK6ofDH1Ai3d0Bx5BNDTkXzeO3g1t30zxEoYjD64G-2LPo"/>
+</div>
+<!-- Sanctuary Facilities -->
+<div class="lg:col-span-5 relative group overflow-hidden rounded-xl h-[500px]">
+<img alt="Buddha Statue Sanctuary" class="absolute inset-0 w-full h-full object-cover transition-transform duration-[2000ms] group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0FjYD-ohVa4VlEcUh8ZFRAJWZQan7NN-JmWaC7iEMg0VH-Vx1VoWw_5jSl5WhhLQJsUjRKWLeOHcJ03dOyiNAYXQthQSuc_Yw5EFJvtj4dCoIBjRu4qawCZOcjBMdeSBaN--7G0vDV5_ZFT3p5QVS7CuF_Qs7W3CYWWGprYxwIWUWL5GRXLRt8a4gWkAXSYNVVwyKwE0RrhhtMMlftEul_X-qffPjJqBh1Fr4JeGe6SVic1nTV1bGc0F1Ij-fwWHoFFb8vX32kHk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-12 flex flex-col justify-end">
+<h2 class="font-headline-lg text-headline-lg text-white mb-4">Sanctuary Facilities</h2>
+<ul class="space-y-3">
+<li class="flex items-center text-white/90"><span class="material-symbols-outlined text-secondary-fixed mr-3 text-sm">circle</span> Meditation Hall (The Inner Sanctum)</li>
+<li class="flex items-center text-white/90"><span class="material-symbols-outlined text-secondary-fixed mr-3 text-sm">circle</span> Main Auditorium for Teachings</li>
+<li class="flex items-center text-white/90"><span class="material-symbols-outlined text-secondary-fixed mr-3 text-sm">circle</span> Communal Dining Area</li>
+<li class="flex items-center text-white/90"><span class="material-symbols-outlined text-secondary-fixed mr-3 text-sm">circle</span> Garden &amp; Hidden Nature Pockets</li>
+</ul>
+</div>
+</div>
+<!-- Food & Wellbeing -->
+<div class="lg:col-span-7 bg-surface-container-high p-12 md:p-16 rounded-xl flex flex-col justify-center border border-outline-variant/10">
+<div class="flex items-start justify-between mb-8">
+<div>
+<span class="font-label-lg text-label-lg text-secondary uppercase tracking-[0.2em] mb-4 block">Nourishment</span>
+<h2 class="font-headline-lg text-headline-lg">Mindful Vegetarian Dining</h2>
+</div>
+<span class="material-symbols-outlined text-secondary text-5xl opacity-40">restaurant</span>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-content-gap-v max-w-xl">
+                        "All meals served at Vishva Niketan are vegetarian and prepared mindfully to support health, simplicity, and wellbeing."
+                    </p>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-6"><div class="space-y-1"><p class="font-label-lg text-label-lg opacity-60">06:00</p><p class="font-headline-sm text-sm">Bed Tea</p></div><div class="space-y-1"><p class="font-label-lg text-label-lg opacity-60">07:30</p><p class="font-headline-sm text-sm">Breakfast (Vegetarian)</p></div><div class="space-y-1"><p class="font-label-lg text-label-lg opacity-60">10:00</p><p class="font-headline-sm text-sm">Morning Tea with Two Snacks</p></div><div class="space-y-1"><p class="font-label-lg text-label-lg opacity-60">12:30</p><p class="font-headline-sm text-sm">Lunch (Vegetarian)</p></div><div class="space-y-1"><p class="font-label-lg text-label-lg opacity-60">15:00</p><p class="font-headline-sm text-sm">Afternoon Tea with Two Snacks</p></div><div class="space-y-1"><p class="font-label-lg text-label-lg opacity-60">18:30</p><p class="font-headline-sm text-sm">Dinner (Vegetarian)</p></div></div>
+</div>
+</div>
+</section>
+<!-- Retreat Packages (Pricing) Section -->
+<section class="py-section-gap-v bg-white border-y border-outline-variant/10">
+<div class="px-6 md:px-margin-page max-w-[1000px] mx-auto text-center">
+<h2 class="font-headline-lg text-headline-lg mb-stack-md">Retreat Packages</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-16">Invest in your inner peace. Our rates are structured to maintain the sanctuary and support our global programmes.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<!-- Residential -->
+<div class="border border-outline-variant p-10 flex flex-col items-center">
+<span class="material-symbols-outlined text-secondary text-4xl mb-4">bed</span>
+<h3 class="font-headline-md text-headline-md mb-2">Full Board Package</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Residential retreat experience</p>
+<div class="w-12 h-[1px] bg-outline-variant mb-8"></div>
+<ul class="text-left space-y-4 mb-10 w-full max-w-xs mx-auto">
+<li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-3 text-sm mt-1">check</span> Kuti Accommodation</li>
+<li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-3 text-sm mt-1">check</span> Three Mindful Meals</li>
+<li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-3 text-sm mt-1">check</span> Morning &amp; Afternoon Tea</li>
+<li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-3 text-sm mt-1">check</span> Full Use of Sanctuary Grounds</li>
+</ul>
+<button class="w-full border border-secondary text-secondary py-4 font-label-lg text-label-lg hover:bg-secondary hover:text-white transition-all duration-300">INQUIRE FOR RATES</button>
+</div>
+<!-- Non-Residential -->
+<div class="border border-outline-variant p-10 flex flex-col items-center">
+<span class="material-symbols-outlined text-secondary text-4xl mb-4">sunny</span>
+<h3 class="font-headline-md text-headline-md mb-2">Day Package</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-8">Non-residential participation</p>
+<div class="w-12 h-[1px] bg-outline-variant mb-8"></div>
+<ul class="text-left space-y-4 mb-10 w-full max-w-xs mx-auto">
+<li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-3 text-sm mt-1">check</span> Wholesome Lunch</li>
+<li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-3 text-sm mt-1">check</span> Refreshing Afternoon Tea</li>
+<li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-3 text-sm mt-1">check</span> Programme Facility Access</li>
+<li class="flex items-start"><span class="material-symbols-outlined text-secondary mr-3 text-sm mt-1">check</span> Meditative Spaces Access</li>
+</ul>
+<button class="w-full border border-secondary text-secondary py-4 font-label-lg text-label-lg hover:bg-secondary hover:text-white transition-all duration-300">INQUIRE FOR RATES</button>
+</div>
+</div>
+<p class="mt-12 text-sm italic text-on-surface-variant/60 max-w-2xl mx-auto">Price List Valid from 01.04.2026 – 31.07.2026. Note: Due to rising operational costs in Sri Lanka, including increases in fuel, food, electricity, and water expenses, prices may be revised periodically. Rates are subject to an increase of approximately 7%–10% every three months.</p>
+</div>
+</section>
+<!-- Decorative Quote Section -->
+<section class="py-section-gap-v px-6 md:px-margin-page bg-surface-container overflow-hidden">
+<div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-gutter-md">
+<div class="w-full md:w-1/3">
+<div class="aspect-square rounded-full overflow-hidden border-4 border-white shadow-lg">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy7zuV3XLwoQqfvCdzkDWXPtnx-eftptmoWHzzF6WZa03pyBW-shJyQiEYwO24lPnbd7o8M3y7H-j2p493tZX0-DLrckTU0FgdRH3tfwQHCrjxKUAN2cboGwS45HhFP3HHulukITddlxPP4xrDmmeF3eB2r8PO5BDoD_1ONjtgSUUsw3j4GnbJGzZ2n0ad1UbucfCWMadE39TeUJCk3pdKKVJcZHCD5HO4QRWuIdm5LokxBxSYmxd9pNLp9QSKHlM4vCRYcAq30Aw"/>
+</div>
+</div>
+<div class="w-full md:w-2/3">
+<blockquote class="font-headline-md text-headline-md italic text-on-surface">
+                        "In the stillness of a dedicated space, the mind finds its natural rhythm. Our kutis are not just rooms; they are vessels for transformation."
+                    </blockquote>
+<p class="mt-6 font-label-lg text-label-lg uppercase tracking-widest text-secondary">— SANCTUARY LEADERSHIP</p>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="bg-surface-container-low dark:bg-tertiary-container w-full py-section-gap-v"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md px-margin-page max-w-[1440px] mx-auto"><div class="space-y-stack-md"><div class="font-headline-md text-headline-md text-primary dark:text-primary-fixed">Vishva Niketan</div><p class="font-body-md text-body-md text-on-surface-variant max-w-xs">International Peace &amp; Meditation Centre. A sanctuary for the human spirit, dedicated to the cultivation of inner peace and global harmony.</p></div><div class="space-y-stack-md"><h4 class="font-label-lg text-label-lg font-bold text-on-surface">SITEMAP</h4><nav class="flex flex-col space-y-2"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Home</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">About Us</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Programmes</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Facilities</a></nav></div><div class="space-y-stack-md"><h4 class="font-label-lg text-label-lg font-bold text-on-surface">RESOURCES</h4><nav class="flex flex-col space-y-2"><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Privacy Policy</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Terms of Service</a><a class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Safety Guidelines</a></nav></div><div class="space-y-stack-md"><h4 class="font-label-lg text-label-lg font-bold text-on-surface">CONNECT</h4><p class="font-body-md text-body-md text-on-surface-variant text-sm">Join our mailing list for retreat schedules and spiritual insights.</p><div class="flex border-b border-outline"><input class="bg-transparent border-none focus:ring-0 w-full py-2 font-body-md" placeholder="Email Address" type="email"/><button class="text-secondary"><span class="material-symbols-outlined">arrow_forward</span></button></div></div></div><div class="px-margin-page max-w-[1440px] mx-auto mt-24 pt-8 border-t border-outline-variant/10 text-center"><p class="font-body-md text-body-md text-on-surface-variant opacity-60">© 2024 Vishva Niketan International Peace &amp; Meditation Centre. All rights reserved.</p></div></footer>
+<script>
+        // Simple scroll effect for navbar
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-4', 'shadow-md');
+                nav.classList.remove('py-6');
+            } else {
+                nav.classList.remove('py-4', 'shadow-md');
+                nav.classList.add('py-6');
+            }
+        });
+
+        // Entrance animations for cards on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-10');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.group').forEach(card => {
+            card.classList.add('transition-all', 'duration-1000', 'opacity-0', 'translate-y-10');
+            observer.observe(card);
+        });
+    </script>
+</body></html>
