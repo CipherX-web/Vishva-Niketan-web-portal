@@ -326,6 +326,8 @@
   },
   "language": {
     "label": "භාෂාව",
-    "select": "භාෂාව තෝරන්න"
+    "select": "භාෂාව තෝරන්න",
+    "searchPlaceholder": "භාෂාව සොයන්න...",
+    "noResults": "භාෂා හමු නොවීය"
   }
 }

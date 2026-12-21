@@ -326,6 +326,8 @@
   },
   "language": {
     "label": "Language",
-    "select": "Select language"
+    "select": "Select language",
+    "searchPlaceholder": "Search language...",
+    "noResults": "No languages found"
   }
 }

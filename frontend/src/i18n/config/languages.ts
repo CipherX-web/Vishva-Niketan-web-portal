@@ -1,10 +1,8 @@
 import { getScriptConfig, type ScriptId, type TextDirection } from './scripts'
 import { getScriptFontConfig, type ScriptFontConfig } from './fonts'
 
-export type LanguageCode = 'en' | 'si' | 'ta'
-
 export interface LanguageConfig {
-  code: LanguageCode
+  code: string
   /** English name of the language */
   name: string
   /** Native endonym displayed in language selectors */
@@ -15,14 +13,12 @@ export interface LanguageConfig {
   dir: TextDirection
 }
 
-export const DEFAULT_LANGUAGE: LanguageCode = 'en'
-
 /**
  * Centralized language registry.
  * Adding a new language on an existing script only requires adding an entry here
- * and providing its locale JSON file under src/i18n/locales/.
+ * and dropping <code >.json into src/i18n/locales/ (auto-discovered via import.meta.glob).
  */
-export const LANGUAGE_REGISTRY: Record<LanguageCode, LanguageConfig> = {
+export const LANGUAGE_REGISTRY = {
   en: {
     code: 'en',
     name: 'English',
@@ -44,15 +40,21 @@ export const LANGUAGE_REGISTRY: Record<LanguageCode, LanguageConfig> = {
     script: 'tamil',
     dir: 'ltr',
   },
-}
+} as const satisfies Record<string, LanguageConfig>
 
-export const SUPPORTED_LANGUAGES: readonly LanguageConfig[] = Object.values(LANGUAGE_REGISTRY)
+export type LanguageCode = keyof typeof LANGUAGE_REGISTRY
+export type RegisteredLanguageConfig = (typeof LANGUAGE_REGISTRY)[LanguageCode]
+
+export const DEFAULT_LANGUAGE: LanguageCode = 'en'
+
+export const SUPPORTED_LANGUAGES: readonly RegisteredLanguageConfig[] =
+  Object.values(LANGUAGE_REGISTRY)
 
 export function isSupportedLanguage(code: string): code is LanguageCode {
   return Object.prototype.hasOwnProperty.call(LANGUAGE_REGISTRY, code)
 }
 
-export function getLanguageConfig(code: string): LanguageConfig {
+export function getLanguageConfig(code: string): RegisteredLanguageConfig {
   return isSupportedLanguage(code) ? LANGUAGE_REGISTRY[code] : LANGUAGE_REGISTRY[DEFAULT_LANGUAGE]
 }
 

@@ -25,10 +25,15 @@ const localeCache: Partial<Record<LanguageCode, TranslationTree>> = {
   en: enTranslations,
 }
 
-const localeLoaders: Record<LanguageCode, () => Promise<TranslationTree>> = {
-  en: () => Promise.resolve(enTranslations),
-  si: () => import('./locales/si.json').then((m) => m.default as TranslationTree),
-  ta: () => import('./locales/ta.json').then((m) => m.default as TranslationTree),
+const localeModules = import.meta.glob('./locales/*.json')
+
+function getLocaleLoader(code: LanguageCode): (() => Promise<TranslationTree>) | undefined {
+  if (code === DEFAULT_LANGUAGE) {
+    return () => Promise.resolve(enTranslations)
+  }
+  const loader = localeModules[`./locales/${code}.json`]
+  if (!loader) return undefined
+  return () => loader().then((m) => (m as { default: TranslationTree }).default)
 }
 
 function getNestedValue(tree: TranslationTree | undefined, key: string): string | undefined {
@@ -73,10 +78,15 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
     let dict = localeCache[code]
     if (!dict) {
-      try {
-        dict = await localeLoaders[code]()
-        localeCache[code] = dict
-      } catch {
+      const loader = getLocaleLoader(code)
+      if (loader) {
+        try {
+          dict = await loader()
+          localeCache[code] = dict
+        } catch {
+          dict = enTranslations
+        }
+      } else {
         dict = enTranslations
       }
     }
