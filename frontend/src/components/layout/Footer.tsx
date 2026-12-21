@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
+import { useI18n } from '../../i18n/context'
 
 export default function Footer() {
+  const { t } = useI18n()
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     // Handle newsletter subscription
@@ -13,10 +15,10 @@ export default function Footer() {
           {/* Column 1: Brand Info */}
           <div className="flex flex-col gap-6">
             <div>
-              <p className="font-serif text-2xl font-bold tracking-tight text-sage-900">
+              <p lang="en" className="font-serif text-2xl font-bold tracking-tight text-sage-900">
                 Vishva Niketan
               </p>
-              <p className="mt-3 max-w-xs text-sm leading-relaxed text-sage-600 font-medium">
+              <p lang="en" className="mt-3 max-w-xs font-sans text-sm leading-relaxed text-sage-600 font-medium">
                 Pioneers of Awakening and Healing for All - From Self to Society to Earth.
               </p>
             </div>
@@ -64,34 +66,34 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Explore Links */}
-          <div className="md:pl-12">
+          <div className="md:ps-12">
             <h3 className="mb-6 font-sans text-xs font-bold tracking-widest text-gold-600 uppercase">
-              Explore
+              {t('footer.explore')}
             </h3>
             <ul className="flex flex-col gap-3 font-serif text-[15px] font-medium text-sage-700">
               <li>
                 <Link to="/about" className="hover:text-gold-500 transition-colors">
-                  Mission & Values
+                  {t('footer.mission')}
                 </Link>
               </li>
               <li>
                 <Link to="/about/history" className="hover:text-gold-500 transition-colors">
-                  History & Legacy
+                  {t('footer.history')}
                 </Link>
               </li>
               <li>
                 <Link to="/programmes" className="hover:text-gold-500 transition-colors">
-                  Pathways of Healing
+                  {t('footer.pathways')}
                 </Link>
               </li>
               <li>
                 <Link to="/about/trust" className="hover:text-gold-500 transition-colors">
-                  Peace Knowledge Hub
+                  {t('footer.knowledgeHub')}
                 </Link>
               </li>
               <li>
                 <Link to="/connect" className="hover:text-gold-500 transition-colors">
-                  Contact Us
+                  {t('footer.contactUs')}
                 </Link>
               </li>
             </ul>
@@ -100,23 +102,23 @@ export default function Footer() {
           {/* Column 3: Newsletter */}
           <div>
             <h3 className="mb-4 font-sans text-xs font-bold tracking-widest text-gold-600 uppercase">
-              Newsletter
+              {t('footer.newsletter')}
             </h3>
             <p className="mb-6 text-sm leading-relaxed text-sage-600 font-medium">
-              Receive occasional reflections and updates on upcoming retreats.
+              {t('footer.newsletterDesc')}
             </p>
             <form onSubmit={handleSubmit} className="flex border-b border-sage-300 py-1">
               <input
                 type="email"
-                placeholder="Your email address"
+                placeholder={t('footer.emailPlaceholder')}
                 required
                 className="w-full bg-transparent px-2 py-1 text-sm text-sage-900 placeholder:text-sage-400 focus:outline-none"
               />
               <button
                 type="submit"
-                className="px-3 text-xs font-bold tracking-widest text-gold-600 hover:text-gold-700 transition-colors uppercase cursor-pointer"
+                className="shrink-0 px-3 text-xs font-bold tracking-widest text-gold-600 hover:text-gold-700 transition-colors uppercase cursor-pointer"
               >
-                Submit
+                {t('footer.submit')}
               </button>
             </form>
           </div>
@@ -125,7 +127,7 @@ export default function Footer() {
         {/* Bottom copyright row */}
         <div className="mt-16 border-t border-cream-300/40 pt-8 text-center">
           <p className="text-xs tracking-wider text-sage-500 font-medium">
-            © Vishva Niketan Peace Centre. All rights reserved.
+            {t('footer.copyright')}
           </p>
         </div>
       </div>

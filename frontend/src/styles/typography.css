@@ -1,0 +1,75 @@
+/*
+ * English-First Global Design System & Typography Baseline
+ *
+ * :root defines the permanent source of truth for all typography, spacing,
+ * layout, and visual defaults. Other scripts inherit these defaults and
+ * apply only minimal, justified overrides in script-fonts.css.
+ */
+
+:root {
+  /* Typography Families (English Baseline) */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Typography Scale (rem relative to 15px html root: 93.75%) */
+  --text-hero: 3.75rem;
+  --text-h1: 2.5rem;
+  --text-h2: 2rem;
+  --text-h3: 1.25rem;
+  --text-body: 1rem;
+  --text-small: 0.875rem;
+  --text-button: 0.875rem;
+  --text-label: 0.75rem;
+
+  /* Line Heights (English Baseline) */
+  --leading-tight: 1.2;
+  --leading-heading: 1.3;
+  --leading-body: 1.625;
+  --leading-ui: 1.4;
+
+  /* Letter Spacing (English Baseline) */
+  --tracking-tight: -0.025em;
+  --tracking-normal: 0em;
+  --tracking-wide: 0.025em;
+  --tracking-wider: 0.05em;
+  --tracking-widest: 0.1em;
+  --tracking-hero: 0.25em;
+
+  /* Font Weights */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Shared Layout & Visual Defaults */
+  --container-max: 80rem;
+  --section-py: 6rem;
+  --card-p: 1.5rem;
+  --radius-sm: 2px;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-pill: 9999px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 93.75%;
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-cream-50 font-sans text-sage-900 antialiased;
+    line-height: var(--leading-body);
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif;
+    line-height: var(--leading-heading);
+  }
+}

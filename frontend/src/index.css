@@ -27,23 +27,8 @@
   --font-sans: 'Source Sans 3', system-ui, sans-serif;
 }
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-    font-size: 93.75%;
-  }
-
-  body {
-    @apply bg-cream-50 font-sans text-sage-900 antialiased;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    @apply font-serif;
-  }
-}
+@import './styles/typography.css';
+@import './styles/script-fonts.css';
 
 @layer utilities {
   .text-balance {

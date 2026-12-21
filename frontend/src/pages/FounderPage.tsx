@@ -1,12 +1,15 @@
 import PageHero from '../components/ui/Hero'
 import SectionHeading from '../components/ui/SectionHeading'
+import { useI18n } from '../i18n/context'
 
 export default function FounderPage() {
+  const { t } = useI18n()
+
   return (
     <>
       <PageHero
-        title="Founder Dr A T Ariyaratne"
-        subtitle="Visionary leader of the Sarvodaya Shramadana Movement and Vishva Niketan International Peace Centre."
+        title={t('founder.heroTitle')}
+        subtitle={t('founder.heroSubtitle')}
       />
 
       <section className="py-20">
@@ -21,35 +24,15 @@ export default function FounderPage() {
             </div>
             <div>
               <SectionHeading
-                label="Founder"
-                title="A Life Dedicated to Peace"
+                label={t('founder.label')}
+                title={t('founder.title')}
                 align="left"
               />
               <div className="space-y-4 leading-relaxed text-sage-600">
-                <p>
-                  Dr A T Ariyaratne is the founder of the Sarvodaya Shramadana Movement —
-                  Sri Lanka&apos;s largest people&apos;s organisation — and the visionary
-                  behind Vishva Niketan International Peace Centre. His contributions to peace,
-                  development, and spiritual awakening have been recognised in multiple countries
-                  around the world.
-                </p>
-                <p>
-                  Beginning in 1958 with a single village, the Sarvodaya Movement grew to
-                  encompass over 15,000 villages across Sri Lanka. Dr Ariyaratne&apos;s philosophy
-                  draws from Buddhist and Gandhian thought, emphasising nonviolent social
-                  transformation through community participation and self-reliance.
-                </p>
-                <p>
-                  In 1968, a proposal to President William Gopallawa to commemorate the great
-                  work of Mahatma Gandhi led to the establishment of Vishva Niketan — a centre
-                  dedicated to spiritual pursuits closely related to social development.
-                </p>
-                <p>
-                  Dr Ariyaratne continues to provide ideological and inspirational leadership
-                  to the organisation, while the day-to-day operations are carried forward by a
-                  new generation receptive to modern forms of management compatible with
-                  Sarvodaya&apos;s vision.
-                </p>
+                <p>{t('founder.p1')}</p>
+                <p>{t('founder.p2')}</p>
+                <p>{t('founder.p3')}</p>
+                <p>{t('founder.p4')}</p>
               </div>
             </div>
           </div>

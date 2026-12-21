@@ -1,25 +1,33 @@
 import PageHero from '../components/ui/Hero'
 import SectionHeading from '../components/ui/SectionHeading'
-import { people } from '../data/content'
+import { useI18n } from '../i18n/context'
 
 export default function PeoplePage() {
+  const { t } = useI18n()
+
+  const peopleList = [
+    { name: t('people.p1Name'), role: t('people.p1Role'), description: t('people.p1Desc') },
+    { name: t('people.p2Name'), role: t('people.p2Role'), description: t('people.p2Desc') },
+    { name: t('people.p3Name'), role: t('people.p3Role'), description: t('people.p3Desc') },
+  ]
+
   return (
     <>
       <PageHero
-        title="Our People"
-        subtitle="The leadership, guides, and volunteers who bring Vishva Niketan's vision to life."
+        title={t('people.heroTitle')}
+        subtitle={t('people.heroSubtitle')}
       />
 
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4">
           <SectionHeading
-            label="Community"
-            title="Those Who Serve"
-            description="Vishva Niketan is sustained by dedicated individuals committed to peace, mindfulness, and service."
+            label={t('people.label')}
+            title={t('people.title')}
+            description={t('people.description')}
           />
 
           <div className="grid gap-8 md:grid-cols-3">
-            {people.map((person) => (
+            {peopleList.map((person) => (
               <div
                 key={person.name}
                 className="overflow-hidden rounded-2xl border border-sage-100 bg-white shadow-sm"

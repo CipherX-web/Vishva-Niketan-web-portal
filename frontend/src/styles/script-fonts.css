@@ -1,0 +1,139 @@
+/*
+ * Script-Specific Typography Overrides
+ *
+ * Strictly inherits all English :root defaults (colors, spacing, font-size scale,
+ * border-radius, shadows, breakpoints) and overrides ONLY script-required
+ * font stacks, line heights, and letter spacing.
+ */
+
+/* Latin (explicitly matches :root baseline) */
+html[data-script='latin'] {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Sinhala (Noto Sans Sinhala; falls back to English stacks for embedded Latin) */
+html[data-script='sinhala'] {
+  --font-serif: 'Noto Sans Sinhala', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Noto Sans Sinhala', 'Source Sans 3', system-ui, sans-serif;
+
+  /* Slightly taller line heights to prevent Sinhala vowel-sign/ascender clipping */
+  --leading-tight: 1.38;
+  --leading-heading: 1.45;
+  --leading-body: 1.75;
+  --leading-ui: 1.55;
+
+  /* Prevent Latin-style tracking from breaking Sinhala conjuncts & ligatures */
+  --tracking-tight: 0em;
+  --tracking-wide: 0em;
+  --tracking-wider: 0em;
+  --tracking-widest: 0.015em;
+  --tracking-hero: 0.03em;
+}
+
+/* Tamil (Noto Sans Tamil; falls back to English stacks for embedded Latin) */
+html[data-script='tamil'] {
+  --font-serif: 'Noto Sans Tamil', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Noto Sans Tamil', 'Source Sans 3', system-ui, sans-serif;
+
+  /* Slightly taller line heights for Tamil ascenders/descenders */
+  --leading-tight: 1.38;
+  --leading-heading: 1.45;
+  --leading-body: 1.75;
+  --leading-ui: 1.55;
+
+  /* Prevent Latin-style tracking from breaking Tamil ligatures */
+  --tracking-tight: 0em;
+  --tracking-wide: 0em;
+  --tracking-wider: 0em;
+  --tracking-widest: 0.015em;
+  --tracking-hero: 0.03em;
+}
+
+/* Future-ready RTL Arabic script hook */
+html[data-script='arabic'] {
+  --font-serif: 'Noto Naskh Arabic', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Noto Sans Arabic', 'Source Sans 3', system-ui, sans-serif;
+  --leading-tight: 1.4;
+  --leading-heading: 1.5;
+  --leading-body: 1.8;
+  --leading-ui: 1.55;
+  --tracking-tight: 0em;
+  --tracking-wide: 0em;
+  --tracking-wider: 0em;
+  --tracking-widest: 0em;
+  --tracking-hero: 0em;
+}
+
+/* Future-ready Devanagari script hook */
+html[data-script='devanagari'] {
+  --font-serif: 'Noto Serif Devanagari', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Noto Sans Devanagari', 'Source Sans 3', system-ui, sans-serif;
+  --leading-tight: 1.38;
+  --leading-heading: 1.45;
+  --leading-body: 1.75;
+  --leading-ui: 1.55;
+  --tracking-tight: 0em;
+  --tracking-wide: 0em;
+  --tracking-wider: 0em;
+  --tracking-widest: 0.015em;
+  --tracking-hero: 0.03em;
+}
+
+/* Future-ready CJK script hooks */
+html[data-script='japanese'] {
+  --font-serif: 'Noto Serif JP', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Noto Sans JP', 'Source Sans 3', system-ui, sans-serif;
+  --leading-heading: 1.45;
+  --leading-body: 1.75;
+}
+
+html[data-script='chinese'] {
+  --font-serif: 'Noto Serif SC', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Noto Sans SC', 'Source Sans 3', system-ui, sans-serif;
+  --leading-heading: 1.45;
+  --leading-body: 1.75;
+}
+
+html[data-script='korean'] {
+  --font-serif: 'Noto Serif KR', 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Noto Sans KR', 'Source Sans 3', system-ui, sans-serif;
+  --leading-heading: 1.45;
+  --leading-body: 1.75;
+}
+
+/*
+ * Normalize Tailwind tracking/leading utility classes on complex/Indic scripts
+ * so ligatures and vowel modifiers are never broken or clipped.
+ * English (data-script="latin") is completely untouched.
+ */
+html[data-script='sinhala'],
+html[data-script='tamil'],
+html[data-script='arabic'],
+html[data-script='devanagari'] {
+  & .tracking-tight,
+  & .tracking-wide,
+  & .tracking-wider,
+  & .tracking-widest {
+    letter-spacing: var(--tracking-wider);
+  }
+
+  & .leading-tight {
+    line-height: var(--leading-tight);
+  }
+
+  & .leading-relaxed {
+    line-height: var(--leading-body);
+  }
+}
+
+/* Preserve English baseline font stacks on explicit lang="en" elements when another script is active */
+html:not([data-script='latin']) [lang='en'] {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: var(--font-sans);
+}
+
+html:not([data-script='latin']) [lang='en'].font-serif {
+  font-family: var(--font-serif);
+}

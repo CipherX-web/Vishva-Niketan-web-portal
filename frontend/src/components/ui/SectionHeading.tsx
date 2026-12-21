@@ -14,7 +14,7 @@ export default function SectionHeading({
   light = false,
 }: SectionHeadingProps) {
   return (
-    <div className={`mb-12 ${align === 'center' ? 'text-center' : 'text-left'}`}>
+    <div className={`mb-12 ${align === 'center' ? 'text-center' : 'text-start'}`}>
       {label && (
         <p
           className={`mb-2 text-sm font-medium tracking-widest uppercase ${

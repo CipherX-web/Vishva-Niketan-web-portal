@@ -1,7 +1,10 @@
 import { Phone, Mail } from 'lucide-react'
 import { siteConfig } from '../../data/content'
+import { useI18n } from '../../i18n/context'
 
 export default function TopBar() {
+  const { language, languages, setLanguage } = useI18n()
+
   return (
     <div className="bg-sage-800 text-cream-100">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 text-sm">
@@ -22,14 +25,19 @@ export default function TopBar() {
           </a>
         </div>
         <div className="flex items-center gap-3">
-          {siteConfig.languages.map((lang, i) => (
+          {languages.map((lang, i) => (
             <span key={lang.code} className="flex items-center gap-3">
               {i > 0 && <span className="text-sage-500">|</span>}
               <button
                 type="button"
-                className={`transition-colors hover:text-gold-400 ${i === 0 ? 'font-medium text-gold-400' : ''}`}
+                lang={lang.code}
+                dir={lang.dir}
+                onClick={() => void setLanguage(lang.code)}
+                className={`transition-colors hover:text-gold-400 cursor-pointer ${
+                  language === lang.code ? 'font-medium text-gold-400' : ''
+                }`}
               >
-                {lang.label}
+                {lang.nativeName}
               </button>
             </span>
           ))}

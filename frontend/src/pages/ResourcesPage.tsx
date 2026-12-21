@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import PageHero from '../components/ui/Hero'
 import SectionHeading from '../components/ui/SectionHeading'
+import { useI18n } from '../i18n/context'
 import {
   Archive,
   BookOpen,
@@ -12,34 +13,36 @@ import {
   Users,
 } from 'lucide-react'
 
-const audiences = [
-  'School Children',
-  'Families',
-  'University Students',
-  'Professionals',
-]
-
-const honors = [
-  'Ramon Magsaysay Award',
-  'King Baudouin Award',
-  'Niwano Peace Prize',
-  'Mahatma Gandhi Award',
-  'Sri Lankabhimanya',
-]
-
-const archiveItems = [
-  'Digitized photographs',
-  'Historical reports',
-  'Movement documentation',
-  'Global partner records',
-]
-
 export default function ResourcesPage() {
+  const { t } = useI18n()
+
+  const audiences = [
+    t('resources.a0'),
+    t('resources.a1'),
+    t('resources.a2'),
+    t('resources.a3'),
+  ]
+
+  const honors = [
+    t('resources.h0'),
+    t('resources.h1'),
+    t('resources.h2'),
+    t('resources.h3'),
+    t('resources.h4'),
+  ]
+
+  const archiveItems = [
+    t('resources.ar0'),
+    t('resources.ar1'),
+    t('resources.ar2'),
+    t('resources.ar3'),
+  ]
+
   return (
     <>
       <PageHero
-        title="Our Peace Knowledge Hub"
-        subtitle="Preserving and transmitting the intellectual legacy, historical memory, and universal spiritual philosophy of Dr A T Ariyaratne and the Sarvodaya movement."
+        title={t('resources.heroTitle')}
+        subtitle={t('resources.heroSubtitle')}
         image="https://lh3.googleusercontent.com/aida-public/AB6AXuAethzFYCa--GPSI-ijvGFFnnqOD8dJkNRxWMFb0xesubHR5zytq5cBMjsQtcRrtvVam_O7TeJtxXr_5AjUIZb9MkvSRsfxuxqHKCXPxhn2n_j1vBLYLybT_na-S2leKW5m2KokpYBU6vEA2XRyP8ulEX4C-bfvxsmwpZqxroZqJA6altI3G67EV7nLxJe_3b5EiF43oCLYnVEjD6eJ8bjjZadKswTw_a916ARsRRH_ucpBvRklycjOSg6tpund6t-TxJB0la7Hh1Kh"
       />
 
@@ -54,19 +57,17 @@ export default function ResourcesPage() {
           </div>
           <div className="lg:col-span-5">
             <p className="mb-4 text-xs font-bold tracking-[0.25em] text-gold-600 uppercase">
-              Legacy in Vision
+              {t('resources.exhibitionLabel')}
             </p>
             <h2 className="font-serif text-4xl font-semibold text-sage-900 md:text-5xl">
-              Astounding Vision of Luminary Curated Exhibition
+              {t('resources.exhibitionTitle')}
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-sage-600">
-              A mobile, immersive journey through the life and evolutionary vision of
-              Dr A T Ariyaratne. The exhibition serves as a physical bridge between
-              historical milestones of non-violence and the future of social awakening.
+              {t('resources.exhibitionDesc')}
             </p>
             <div className="mt-8">
               <p className="mb-3 text-sm font-bold tracking-wider text-sage-800 uppercase">
-                Core Focus Groups
+                {t('resources.focusGroups')}
               </p>
               <div className="flex flex-wrap gap-3">
                 {audiences.map((audience) => (
@@ -82,8 +83,7 @@ export default function ResourcesPage() {
             <div className="mt-8 flex gap-4 rounded-lg border border-cream-300 bg-white p-5 shadow-sm">
               <MessageCircle className="mt-1 h-6 w-6 flex-none text-gold-600" />
               <p className="text-sage-600">
-                Interactive activities and facilitated discussions are designed to
-                foster deep reflection.
+                {t('resources.exhibitionNote')}
               </p>
             </div>
           </div>
@@ -92,23 +92,21 @@ export default function ResourcesPage() {
 
       <section className="bg-cream-100 py-20 md:py-28">
         <div className="mx-auto max-w-7xl px-4">
-          <SectionHeading label="Centers of Wisdom" title="Museum & Library" />
+          <SectionHeading label={t('resources.centersLabel')} title={t('resources.centersTitle')} />
           <div className="grid gap-6 md:grid-cols-2">
             <article className="rounded-lg border border-cream-300 bg-white p-8 shadow-sm md:p-10">
               <div className="mb-8 flex items-start justify-between gap-6">
                 <h3 className="font-serif text-3xl font-semibold text-sage-900">
-                  Ariyaabhimanee Peace Museum
+                  {t('resources.museumTitle')}
                 </h3>
                 <Landmark className="h-10 w-10 flex-none text-gold-500" />
               </div>
               <p className="leading-relaxed text-sage-600">
-                A chronicle of a lifetime dedicated to Sarva Udaya, the awakening of
-                all. The museum preserves artifacts, letters, and visual records of
-                global humanitarian efforts.
+                {t('resources.museumDesc')}
               </p>
               <div className="mt-8">
                 <p className="mb-4 text-sm font-bold tracking-wider text-sage-800 uppercase">
-                  Distinguished Global Honors
+                  {t('resources.honorsLabel')}
                 </p>
                 <ul className="grid gap-3 text-sage-600 sm:grid-cols-2">
                   {honors.map((honor) => (
@@ -130,23 +128,20 @@ export default function ResourcesPage() {
               <div className="p-8 md:p-10">
                 <div className="mb-6 flex items-start justify-between gap-6">
                   <h3 className="font-serif text-3xl font-semibold text-sage-900">
-                    Ahinsa Peace Library
+                    {t('resources.libraryTitle')}
                   </h3>
                   <BookOpen className="h-10 w-10 flex-none text-gold-500" />
                 </div>
                 <p className="leading-relaxed text-sage-600">
-                  A repository of more than 4,000 volumes encompassing world religions,
-                  peace studies, and social science, including a special donation from
-                  the Martin Luther King Peace Library.
+                  {t('resources.libraryDesc')}
                 </p>
                 <div className="mt-8 rounded-lg bg-sage-900 p-6 text-cream-50">
                   <p className="flex items-center gap-3 font-serif text-xl font-semibold">
                     <GraduationCap className="h-6 w-6 text-gold-400" />
-                    Sinhala Tripitaka Collection
+                    {t('resources.tripitakaTitle')}
                   </p>
                   <p className="mt-2 text-sm leading-relaxed text-sage-200">
-                    Full canonical texts preserved for scholarly research and spiritual
-                    inquiry.
+                    {t('resources.tripitakaDesc')}
                   </p>
                 </div>
               </div>
@@ -165,25 +160,23 @@ export default function ResourcesPage() {
         <div className="relative mx-auto flex max-w-7xl justify-end px-4">
           <div className="max-w-xl rounded-lg border border-white/20 bg-cream-50/95 p-8 shadow-2xl backdrop-blur md:p-10">
             <p className="mb-4 text-xs font-bold tracking-[0.25em] text-gold-600 uppercase">
-              The Repository
+              {t('resources.repoLabel')}
             </p>
             <h2 className="font-serif text-4xl font-semibold text-sage-900 md:text-5xl">
-              Sarva Udaya Historical Archives
+              {t('resources.repoTitle')}
             </h2>
             <p className="mt-5 leading-relaxed text-sage-600">
-              A chronological classification of the movement's journey, from field
-              reports of the earliest village awakenings to global diplomatic
-              correspondence.
+              {t('resources.repoDesc')}
             </p>
             <div className="mt-8 rounded-lg bg-sage-900 p-6 text-cream-50">
               <div className="flex items-center gap-4">
                 <Archive className="h-9 w-9 text-gold-400" />
                 <div>
                   <h3 className="font-serif text-2xl font-semibold">
-                    Portal to the Mind
+                    {t('resources.portalTitle')}
                   </h3>
                   <p className="text-sm font-semibold tracking-wider text-sage-300 uppercase">
-                    Digital Archives
+                    {t('resources.digitalArchives')}
                   </p>
                 </div>
               </div>
@@ -204,25 +197,23 @@ export default function ResourcesPage() {
         <div className="mx-auto max-w-3xl px-4 text-center">
           <Users className="mx-auto mb-6 h-12 w-12 text-gold-500" />
           <h2 className="font-serif text-4xl font-semibold text-sage-900">
-            Contribute to the Legacy
+            {t('resources.contributeTitle')}
           </h2>
           <p className="mt-5 text-lg leading-relaxed text-sage-600">
-            Researchers, students, and practitioners are welcome to engage with our
-            collections for academic inquiry, preservation, and personal spiritual
-            growth.
+            {t('resources.contributeDesc')}
           </p>
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
             <Link
               to="/connect"
               className="rounded-full bg-sage-800 px-8 py-3 text-sm font-semibold text-cream-50 transition-colors hover:bg-sage-700"
             >
-              Inquire for Research Access
+              {t('resources.researchCta')}
             </Link>
             <Link
               to="/connect"
               className="rounded-full border border-gold-600 px-8 py-3 text-sm font-semibold text-gold-700 transition-colors hover:bg-gold-50"
             >
-              Donate to Preservation
+              {t('resources.preserveCta')}
             </Link>
           </div>
         </div>

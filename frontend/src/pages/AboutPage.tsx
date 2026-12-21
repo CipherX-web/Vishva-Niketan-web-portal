@@ -1,40 +1,39 @@
 import { Link } from 'react-router-dom'
 import SectionHeading from '../components/ui/SectionHeading'
 import { ArrowRight } from 'lucide-react'
+import { useI18n } from '../i18n/context'
 import handsLogo from '../assets/hands_logo.png'
 
-const aboutLinks = [
-  {
-    title: 'Founder Dr A T Ariyaratne',
-    description:
-      'Learn about the visionary founder of the Sarvodaya Movement and Vishva Niketan International Peace Centre.',
-    path: '/about/founder',
-    image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80',
-  },
-  {
-    title: 'History & Legacy',
-    description:
-      'From a Gandhi commemoration proposal in 1968 to the inauguration of the centre in 1999.',
-    path: '/about/history',
-    image: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&q=80',
-  },
-  {
-    title: 'Charitable Trust',
-    description:
-      'Supporting the ongoing mission of peace, development, and spiritual awakening.',
-    path: '/about/trust',
-    image: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=80',
-  },
-  {
-    title: 'People & Guides',
-    description:
-      'Meet the leadership, guides, and volunteers who sustain the centre\'s vision.',
-    path: '/about/people',
-    image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&q=80',
-  },
-]
-
 export default function AboutPage() {
+  const { t } = useI18n()
+
+  const aboutLinks = [
+    {
+      title: t('about.cards.founderTitle'),
+      description: t('about.cards.founderDesc'),
+      path: '/about/founder',
+      image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80',
+    },
+    {
+      title: t('about.cards.historyTitle'),
+      description: t('about.cards.historyDesc'),
+      path: '/about/history',
+      image: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&q=80',
+    },
+    {
+      title: t('about.cards.trustTitle'),
+      description: t('about.cards.trustDesc'),
+      path: '/about/trust',
+      image: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=80',
+    },
+    {
+      title: t('about.cards.peopleTitle'),
+      description: t('about.cards.peopleDesc'),
+      path: '/about/people',
+      image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&q=80',
+    },
+  ]
+
   return (
     <>
       {/* Premium Hero Section */}
@@ -49,10 +48,10 @@ export default function AboutPage() {
         <div className="absolute inset-0 bg-black/60 pointer-events-none" />
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center text-cream-50">
           <h1 className="font-serif text-5xl md:text-6xl font-bold tracking-tight mb-4 text-white">
-            About Us
+            {t('about.heroTitle')}
           </h1>
           <p className="mx-auto max-w-2xl font-serif text-lg md:text-xl text-cream-100/90 leading-relaxed">
-            Discover the vision, history, and people behind Vishva Niketan International Peace Centre.
+            {t('about.heroSubtitle')}
           </p>
         </div>
       </section>
@@ -61,24 +60,20 @@ export default function AboutPage() {
       <section className="bg-white py-24">
         <div className="mx-auto max-w-7xl px-4">
           <SectionHeading
-            label="Who We Are"
-            title="Universal Abode of Peace"
-            description="Vishva Niketan is Sarvodaya's spiritual hub — an International Centre for Peace and Mindfulness in Moratuwa, Sri Lanka."
+            label={t('about.label')}
+            title={t('about.title')}
+            description={t('about.description')}
           />
 
           <div className="mx-auto mb-16 max-w-3xl text-center">
             <p className="leading-relaxed text-sage-600 font-medium text-sm md:text-base">
-              The name Vishva Niketan in Sanskrit means &ldquo;Universal Abode&rdquo; and is
-              symbolic of the Centre&apos;s desire to include all nations, religions, and
-              ethnicities in its vision of world peace. Vishva Niketan has been established in
-              the firm belief that enduring peace can only be attained when individuals achieve
-              inner peace — cessation of conflict within themselves.
+              {t('about.body')}
             </p>
             
             {/* Styled Quote Box */}
-            <div className="relative my-12 py-8 px-6 bg-cream-100 border-l-4 border-gold-500 rounded-r-lg max-w-2xl mx-auto shadow-sm">
+            <div className="relative my-12 py-8 px-6 bg-cream-100 border-s-4 border-gold-500 rounded-e-lg max-w-2xl mx-auto shadow-sm">
               <p className="font-serif text-lg md:text-xl italic text-sage-800 leading-relaxed text-center font-medium">
-                &ldquo;Enduring peace can only be attained when individuals achieve inner peace &mdash; cessation of conflict within themselves.&rdquo;
+                {t('about.quote')}
               </p>
             </div>
           </div>
@@ -118,7 +113,7 @@ export default function AboutPage() {
                 
                 <div className="px-8 pb-8 pt-2">
                   <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-sage-700 group-hover:text-gold-600 transition-colors">
-                    Read More
+                    {t('about.readMore')}
                     <ArrowRight className="h-4.5 w-4.5 transition-transform group-hover:translate-x-1" />
                   </span>
                 </div>

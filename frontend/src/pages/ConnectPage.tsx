@@ -4,8 +4,10 @@ import PageHero from '../components/ui/Hero'
 import SectionHeading from '../components/ui/SectionHeading'
 import { siteConfig } from '../data/content'
 import { MapPin, Phone, Mail, Send } from 'lucide-react'
+import { useI18n } from '../i18n/context'
 
 export default function ConnectPage() {
+  const { t } = useI18n()
   const [searchParams] = useSearchParams()
   const [formState, setFormState] = useState({
     name: '',
@@ -19,8 +21,8 @@ export default function ConnectPage() {
   return (
     <>
       <PageHero
-        title="Connect With Us"
-        subtitle="We welcome your enquiries about programmes, visits, and partnerships."
+        title={t('connect.heroTitle')}
+        subtitle={t('connect.heroSubtitle')}
       />
 
       <section className="py-20">
@@ -28,8 +30,8 @@ export default function ConnectPage() {
           <div className="grid gap-12 lg:grid-cols-2">
             <div>
               <SectionHeading
-                label="Contact"
-                title="Get in Touch"
+                label={t('connect.contactLabel')}
+                title={t('connect.contactTitle')}
                 align="left"
               />
 
@@ -39,7 +41,7 @@ export default function ConnectPage() {
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="mb-1 font-medium text-sage-900">Address</h3>
+                    <h3 className="mb-1 font-medium text-sage-900">{t('connect.addressLabel')}</h3>
                     <p className="text-sm text-sage-600">{siteConfig.address}</p>
                   </div>
                 </div>
@@ -49,7 +51,7 @@ export default function ConnectPage() {
                     <Phone className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="mb-1 font-medium text-sage-900">Phone</h3>
+                    <h3 className="mb-1 font-medium text-sage-900">{t('connect.phoneLabel')}</h3>
                     <a
                       href={`tel:${siteConfig.phone.replace(/\s/g, '')}`}
                       className="block text-sm text-sage-600 hover:text-sage-800"
@@ -70,7 +72,7 @@ export default function ConnectPage() {
                     <Mail className="h-5 w-5" />
                   </div>
                   <div>
-                    <h3 className="mb-1 font-medium text-sage-900">Email</h3>
+                    <h3 className="mb-1 font-medium text-sage-900">{t('connect.emailLabel')}</h3>
                     <a
                       href={`mailto:${siteConfig.email}`}
                       className="text-sm text-sage-600 hover:text-sage-800"
@@ -87,14 +89,14 @@ export default function ConnectPage() {
                     </svg>
                   </div>
                   <div>
-                    <h3 className="mb-1 font-medium text-sage-900">Social</h3>
+                    <h3 className="mb-1 font-medium text-sage-900">{t('connect.socialLabel')}</h3>
                     <a
                       href={siteConfig.facebook}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-sm text-sage-600 hover:text-sage-800"
                     >
-                      Vishva Niketan Peace Centre on Facebook
+                      {t('connect.facebookText')}
                     </a>
                   </div>
                 </div>
@@ -113,8 +115,8 @@ export default function ConnectPage() {
 
             <div>
               <SectionHeading
-                label="Message"
-                title="Send an Enquiry"
+                label={t('connect.messageLabel')}
+                title={t('connect.messageTitle')}
                 align="left"
               />
 
@@ -122,10 +124,10 @@ export default function ConnectPage() {
                 <div className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-6 text-emerald-900 shadow-sm">
                   <div className="mb-2 flex items-center gap-2 font-semibold">
                     <span className="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
-                    Email sent successfully
+                    {t('connect.sentTitle')}
                   </div>
                   <p className="text-sm leading-relaxed text-emerald-800">
-                    Thanks for reaching out. Your message has been sent and we will reply as soon as possible.
+                    {t('connect.sentDesc')}
                   </p>
                 </div>
               ) : null}
@@ -142,7 +144,7 @@ export default function ConnectPage() {
 
                 <div>
                   <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-sage-700">
-                    Full Name
+                    {t('connect.nameLabel')}
                   </label>
                   <input
                     id="name"
@@ -152,12 +154,12 @@ export default function ConnectPage() {
                     value={formState.name}
                     onChange={(e) => setFormState({ ...formState, name: e.target.value })}
                     className="w-full rounded-lg border border-sage-200 px-4 py-2.5 text-sage-900 transition-colors outline-none focus:border-sage-400 focus:ring-2 focus:ring-sage-100"
-                    placeholder="Your name"
+                    placeholder={t('connect.namePlaceholder')}
                   />
                 </div>
                 <div>
                   <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-sage-700">
-                    Email
+                    {t('connect.emailFieldLabel')}
                   </label>
                   <input
                     id="email"
@@ -167,12 +169,12 @@ export default function ConnectPage() {
                     value={formState.email}
                     onChange={(e) => setFormState({ ...formState, email: e.target.value })}
                     className="w-full rounded-lg border border-sage-200 px-4 py-2.5 text-sage-900 transition-colors outline-none focus:border-sage-400 focus:ring-2 focus:ring-sage-100"
-                    placeholder="you@example.com"
+                    placeholder={t('connect.emailFieldPlaceholder')}
                   />
                 </div>
                 <div>
                   <label htmlFor="phone" className="mb-1.5 block text-sm font-medium text-sage-700">
-                    Phone (optional)
+                    {t('connect.phoneFieldLabel')}
                   </label>
                   <input
                     id="phone"
@@ -181,12 +183,12 @@ export default function ConnectPage() {
                     value={formState.phone}
                     onChange={(e) => setFormState({ ...formState, phone: e.target.value })}
                     className="w-full rounded-lg border border-sage-200 px-4 py-2.5 text-sage-900 transition-colors outline-none focus:border-sage-400 focus:ring-2 focus:ring-sage-100"
-                    placeholder="+94 ..."
+                    placeholder={t('connect.phoneFieldPlaceholder')}
                   />
                 </div>
                 <div>
                   <label htmlFor="message" className="mb-1.5 block text-sm font-medium text-sage-700">
-                    Message
+                    {t('connect.messageFieldLabel')}
                   </label>
                   <textarea
                     id="message"
@@ -196,14 +198,14 @@ export default function ConnectPage() {
                     value={formState.message}
                     onChange={(e) => setFormState({ ...formState, message: e.target.value })}
                     className="w-full resize-none rounded-lg border border-sage-200 px-4 py-2.5 text-sage-900 transition-colors outline-none focus:border-sage-400 focus:ring-2 focus:ring-sage-100"
-                    placeholder="Tell us about your enquiry..."
+                    placeholder={t('connect.messageFieldPlaceholder')}
                   />
                 </div>
                 <button
                   type="submit"
                   className="flex w-full items-center justify-center gap-2 rounded-full bg-sage-700 px-8 py-3 text-sm font-semibold text-cream-50 transition-colors hover:bg-sage-600"
                 >
-                  Send Message
+                  {t('connect.sendButton')}
                   <Send className="h-4 w-4" />
                 </button>
               </form>

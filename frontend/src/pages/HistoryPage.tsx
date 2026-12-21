@@ -1,25 +1,33 @@
 import PageHero from '../components/ui/Hero'
 import SectionHeading from '../components/ui/SectionHeading'
-import { timeline } from '../data/content'
+import { useI18n } from '../i18n/context'
 
 export default function HistoryPage() {
+  const { t } = useI18n()
+
+  const timeline = [
+    { year: t('history.t1Year'), title: t('history.t1Title'), description: t('history.t1Desc') },
+    { year: t('history.t2Year'), title: t('history.t2Title'), description: t('history.t2Desc') },
+    { year: t('history.t3Year'), title: t('history.t3Title'), description: t('history.t3Desc') },
+  ]
+
   return (
     <>
       <PageHero
-        title="Our History"
-        subtitle="From a vision of Gandhi commemoration to an international centre for peace and mindfulness."
+        title={t('history.heroTitle')}
+        subtitle={t('history.heroSubtitle')}
       />
 
       <section className="py-20">
         <div className="mx-auto max-w-7xl px-4">
           <SectionHeading
-            label="Timeline"
-            title="The Journey of Vishva Niketan"
-            description="A story rooted in the Sarvodaya Movement's commitment to awakening all people."
+            label={t('history.label')}
+            title={t('history.title')}
+            description={t('history.description')}
           />
 
           <div className="relative mx-auto max-w-3xl">
-            <div className="absolute top-0 left-8 h-full w-0.5 bg-sage-200 md:left-1/2 md:-translate-x-px" />
+            <div className="absolute top-0 start-8 h-full w-0.5 bg-sage-200 md:start-1/2 md:-translate-x-px" />
             {timeline.map((event, index) => (
               <div
                 key={event.year}
@@ -28,7 +36,7 @@ export default function HistoryPage() {
                 }`}
               >
                 <div className="hidden flex-1 md:block" />
-                <div className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-sage-700 font-serif text-sm font-bold text-cream-50 shadow-md">
+                <div className="relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-sage-700 px-2 text-center font-serif text-sm font-bold text-cream-50 shadow-md">
                   {event.year}
                 </div>
                 <div className="flex-1 rounded-2xl border border-sage-100 bg-white p-6 shadow-sm">
@@ -43,14 +51,10 @@ export default function HistoryPage() {
 
           <div className="mx-auto mt-16 max-w-3xl rounded-2xl bg-sage-50 p-8">
             <h3 className="mb-4 font-serif text-2xl font-semibold text-sage-900">
-              Connected to Sarvodaya
+              {t('history.connectedTitle')}
             </h3>
             <p className="leading-relaxed text-sage-600">
-              Vishva Niketan was established close to Sarvodaya Headquarters in Moratuwa. It
-              was meant to give a spiritual impetus to those working with Sarvodaya — providing
-              a serene natural atmosphere where they could learn meditation, participate in
-              sessions, and renew their spiritual energy for day-to-day work in community
-              development.
+              {t('history.connectedDesc')}
             </p>
           </div>
         </div>
