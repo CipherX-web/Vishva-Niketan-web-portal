@@ -325,6 +325,7 @@
     "copyright": "© Vishva Niketan Peace Centre. All rights reserved."
   },
   "language": {
+    "nativeName": "English",
     "label": "Language",
     "select": "Select language",
     "searchPlaceholder": "Search language...",

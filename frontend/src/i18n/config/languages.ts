@@ -37,7 +37,13 @@ const enDisplayNames =
     ? new Intl.DisplayNames(['en'], { type: 'language' })
     : null
 
-function createLanguageConfig(code: string): LanguageConfig {
+interface LocaleModuleShape {
+  language?: {
+    nativeName?: string
+  }
+}
+
+function createLanguageConfig(code: string, localeModule?: LocaleModuleShape): LanguageConfig {
   let script: ScriptId = 'latin'
   if (typeof Intl !== 'undefined' && 'Locale' in Intl) {
     try {
@@ -50,8 +56,8 @@ function createLanguageConfig(code: string): LanguageConfig {
     }
   }
 
-  let nativeName = code
-  if (typeof Intl !== 'undefined' && 'DisplayNames' in Intl) {
+  let nativeName = localeModule?.language?.nativeName?.trim()
+  if (!nativeName && typeof Intl !== 'undefined' && 'DisplayNames' in Intl) {
     try {
       const nativeDisplayNames = new Intl.DisplayNames([code], { type: 'language' })
       nativeName = nativeDisplayNames.of(code) ?? code
@@ -66,7 +72,7 @@ function createLanguageConfig(code: string): LanguageConfig {
   return {
     code,
     name,
-    nativeName,
+    nativeName: nativeName || code,
     script,
     dir,
   }
@@ -74,21 +80,27 @@ function createLanguageConfig(code: string): LanguageConfig {
 
 /**
  * Auto-discovers all locale JSON files under src/i18n/locales/*.json.
+ * Native names are read from each locale's `language.nativeName` (or resolved via Intl.DisplayNames).
  * To add a new language, simply drop <code >.json into src/i18n/locales/.
  */
-const discoveredLocaleFiles = import.meta.glob('../../i18n/locales/*.json')
+const discoveredLocaleFiles = import.meta.glob<LocaleModuleShape>('../../i18n/locales/*.json', {
+  eager: true,
+})
 
-const discoveredCodes = Object.keys(discoveredLocaleFiles)
-  .map((path) => path.match(/\/([^/]+)\.json$/)?.[1])
-  .filter((code): code is string => Boolean(code))
-  .sort((a, b) => {
+const discoveredEntries = Object.entries(discoveredLocaleFiles)
+  .map(([path, mod]) => {
+    const code = path.match(/\/([^/]+)\.json$/)?.[1]
+    return code ? ([code, mod] as const) : null
+  })
+  .filter((entry): entry is readonly [string, LocaleModuleShape] => Boolean(entry))
+  .sort(([a], [b]) => {
     if (a === DEFAULT_LANGUAGE) return -1
     if (b === DEFAULT_LANGUAGE) return 1
     return a.localeCompare(b)
   })
 
 export const LANGUAGE_REGISTRY: Record<string, LanguageConfig> = Object.fromEntries(
-  discoveredCodes.map((code) => [code, createLanguageConfig(code)]),
+  discoveredEntries.map(([code, mod]) => [code, createLanguageConfig(code, mod)]),
 )
 
 export const SUPPORTED_LANGUAGES: readonly LanguageConfig[] = Object.values(LANGUAGE_REGISTRY)
