@@ -25,7 +25,7 @@ const localeCache: Partial<Record<LanguageCode, TranslationTree>> = {
   en: enTranslations,
 }
 
-const localeModules = import.meta.glob('./locales/*.json')
+const localeModules = import.meta.glob(['./locales/*.json', '!./locales/en.json'])
 
 function getLocaleLoader(code: LanguageCode): (() => Promise<TranslationTree>) | undefined {
   if (code === DEFAULT_LANGUAGE) {

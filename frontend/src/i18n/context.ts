@@ -1,10 +1,10 @@
 import { createContext, useContext } from 'react'
-import type { LanguageCode, RegisteredLanguageConfig } from './config/languages'
+import type { LanguageCode, LanguageConfig } from './config/languages'
 
 export interface I18nContextValue {
   language: LanguageCode
-  languageConfig: RegisteredLanguageConfig
-  languages: readonly RegisteredLanguageConfig[]
+  languageConfig: LanguageConfig
+  languages: readonly LanguageConfig[]
   setLanguage: (code: LanguageCode) => Promise<void>
   t: (key: string, fallback?: string) => string
   isFontReady: boolean
