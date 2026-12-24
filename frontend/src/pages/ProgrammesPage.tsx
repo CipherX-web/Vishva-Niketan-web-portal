@@ -2,11 +2,14 @@ import { Link } from 'react-router-dom'
 import PageHero from '../components/ui/Hero'
 import SectionHeading from '../components/ui/SectionHeading'
 import ProgrammeCard from '../components/ui/ProgrammeCard'
-import { programmes } from '../data/content'
+import { programmes as defaultProgrammes } from '../data/content'
 import { useI18n } from '../i18n/context'
+import { usePublishedProgrammes } from '../hooks/useCmsData'
 
 export default function ProgrammesPage() {
   const { t } = useI18n()
+  const { programmes: cmsProgrammes } = usePublishedProgrammes()
+  const hasCmsProgrammes = cmsProgrammes.length > 0
 
   return (
     <>
@@ -24,14 +27,24 @@ export default function ProgrammesPage() {
           />
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {programmes.map((programme, idx) => (
-              <ProgrammeCard
-                key={programme.title}
-                icon={programme.icon}
-                title={t(`programmes.p${idx}Title`, programme.title)}
-                description={t(`programmes.p${idx}Desc`, programme.description)}
-              />
-            ))}
+            {hasCmsProgrammes
+              ? cmsProgrammes.map((programme) => (
+                  <ProgrammeCard
+                    key={programme.id}
+                    icon={programme.icon}
+                    title={programme.title}
+                    description={programme.description}
+                    imageUrl={programme.image_url}
+                  />
+                ))
+              : defaultProgrammes.map((programme, idx) => (
+                  <ProgrammeCard
+                    key={programme.title}
+                    icon={programme.icon}
+                    title={t(`programmes.p${idx}Title`, programme.title)}
+                    description={t(`programmes.p${idx}Desc`, programme.description)}
+                  />
+                ))}
           </div>
 
           <div className="mt-16 rounded-2xl bg-sage-50 p-8 text-center md:p-12">

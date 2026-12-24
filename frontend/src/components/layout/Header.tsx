@@ -69,6 +69,7 @@ export default function Header() {
     },
     { label: t('nav.programmes'), path: '/programmes' },
     { label: t('nav.centre'), path: '/centre' },
+    { label: t('nav.gallery', 'Gallery'), path: '/gallery' },
     { label: t('nav.resources'), path: '/resources' },
   ]
 

@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail } from 'lucide-react'
 import { useI18n } from '../i18n/context'
+import { usePublishedEvents, useSiteMediaMap } from '../hooks/useCmsData'
 
-// Assets imports
+// Assets imports (fallbacks when site_media slots are unset)
 import heroGate from '../assets/hero_gate.png'
 import zenStone from '../assets/zen_stone.png'
 import gardenPathway from '../assets/garden_pathway.png'
@@ -12,8 +13,16 @@ import handsLogo from '../assets/hands_logo.png'
 
 export default function HomePage() {
   const { t } = useI18n()
+  const { events: cmsEvents } = usePublishedEvents()
+  const { mediaMap } = useSiteMediaMap()
 
-  const upcomingEvents = [
+  const heroBg = mediaMap.home_hero?.image_url || heroGate
+  const prog1Img = mediaMap.home_prog_1?.image_url || zenStone
+  const prog2Img = mediaMap.home_prog_2?.image_url || gardenPathway
+  const sanctuaryImg = mediaMap.home_sanctuary?.image_url || sanctuaryAerial
+  const mirrorBg = mediaMap.home_mirror_wall?.image_url || mirrorWallBg
+
+  const defaultUpcomingEvents = [
     {
       month: t('home.events.event1Month'),
       day: t('home.events.event1Day'),
@@ -40,13 +49,28 @@ export default function HomePage() {
     },
   ]
 
+  const upcomingEvents =
+    cmsEvents.length > 0
+      ? cmsEvents.map((ev, index) => {
+          const parsed = new Date(`${ev.event_date}T00:00:00`)
+          return {
+            month: parsed.toLocaleDateString('en-US', { month: 'short' }).toUpperCase(),
+            day: String(parsed.getDate()),
+            weekday: parsed.toLocaleDateString('en-US', { weekday: 'short' }),
+            title: ev.title,
+            desc: [ev.description, ev.time_range].filter(Boolean).join(' '),
+            borderTop: index === 0,
+          }
+        })
+      : defaultUpcomingEvents
+
   return (
     <>
       {/* 1. Hero Section */}
       <section 
         className="relative flex min-h-[90vh] items-center justify-center bg-sage-950 overflow-hidden py-24"
         style={{
-          backgroundImage: `url(${heroGate})`,
+          backgroundImage: `url(${heroBg})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -137,7 +161,7 @@ export default function HomePage() {
             {/* Programme 1 */}
             <div className="flex flex-col items-center text-center">
               <img
-                src={zenStone}
+                src={prog1Img}
                 alt={t('home.prog1Title')}
                 className="w-full aspect-[16/10] object-cover rounded-sm shadow-sm"
               />
@@ -161,7 +185,7 @@ export default function HomePage() {
             {/* Programme 2 */}
             <div className="flex flex-col items-center text-center">
               <img
-                src={gardenPathway}
+                src={prog2Img}
                 alt={t('home.prog2Title')}
                 className="w-full aspect-[16/10] object-cover rounded-sm shadow-sm"
               />
@@ -221,7 +245,7 @@ export default function HomePage() {
             <div className="lg:col-span-6 bg-cream-50 p-2 flex justify-center">
               <div className="relative rounded-2xl overflow-hidden max-w-md w-full shadow-sm">
                 <img
-                  src={sanctuaryAerial}
+                  src={sanctuaryImg}
                   alt="Our Sanctuary Aerial View"
                   className="w-full aspect-[4/3] object-cover"
                 />
@@ -242,7 +266,7 @@ export default function HomePage() {
       <section
         className="relative bg-sage-950 py-28 overflow-hidden"
         style={{
-          backgroundImage: `url(${mirrorWallBg})`,
+          backgroundImage: `url(${mirrorBg})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
