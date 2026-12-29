@@ -35,3 +35,25 @@
     text-wrap: balance;
   }
 }
+
+@keyframes vn-scroll-cue-drift {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+.vn-scroll-cue-icon {
+  animation: vn-scroll-cue-drift 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vn-scroll-cue-icon {
+    animation: none;
+  }
+}

@@ -1,10 +1,18 @@
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { MapPin, Phone, Mail } from 'lucide-react'
 import { useI18n } from '../i18n/context'
 import { usePublishedEvents, useSiteMediaMap } from '../hooks/useCmsData'
+import ScrollEntranceHero, {
+  type JourneyKeyframe,
+  type LandingCtaCard,
+} from '../components/ui/ScrollEntranceHero'
 
 // Assets imports (fallbacks when site_media slots are unset)
-import heroGate from '../assets/hero_gate.png'
+import heroGatePortal from '../assets/hero_gate_portal.webp'
+import frame2Portal from '../assets/frame_2_portal.webp'
+import frame3Portal from '../assets/frame_3_portal.webp'
+import frame4Hall from '../assets/frame_4.webp'
 import zenStone from '../assets/zen_stone.png'
 import gardenPathway from '../assets/garden_pathway.png'
 import sanctuaryAerial from '../assets/sanctuary_aerial.png'
@@ -16,7 +24,124 @@ export default function HomePage() {
   const { events: cmsEvents } = usePublishedEvents()
   const { mediaMap } = useSiteMediaMap()
 
-  const heroBg = mediaMap.home_hero?.image_url || heroGate
+  const journeyKeyframes = useMemo<readonly JourneyKeyframe[]>(
+    () => [
+      {
+        // Frame 4 (z-index: 1): Inner Courtyard Garden visible through Frame 3's rear & side openings (65% -> 100%)
+        id: 'frame-4-inner-courtyard',
+        src: frame4Hall,
+        zIndex: 1,
+        role: 'sequence',
+        start: 0.65,
+        end: 1.0,
+        scaleFrom: 1.0,
+        scaleTo: 1.12,
+        preloadAt: 0.45,
+        objectPosition: 'center center',
+        transformOrigin: 'center center',
+      },
+      {
+        // Frame 3 (z-index: 2): Meditation Hall with transparent rear opening (Act 2 glide 30% -> 65%, Act 3 zoom 65% -> 92%)
+        // Zero premature fade: holds opacity 1 across 65% -> 92%, hides cleanly at 92% once columns clear the viewport.
+        id: 'frame-3-meditation-hall',
+        src: frame3Portal,
+        zIndex: 2,
+        role: 'sequence',
+        start: 0.3,
+        end: 0.65,
+        scaleFrom: 1.0,
+        scaleTo: 1.18,
+        phase2End: 0.92,
+        phase2ScaleTo: 10.5,
+        phase2Exponential: true,
+        hideAt: 0.92,
+        objectPosition: '50% 50%',
+        transformOrigin: '50% 50%',
+        overlay: {
+          eyebrow: t('home.frame3Eyebrow'),
+          text: t('home.frame3Caption'),
+          enterStart: 0.72,
+          enterEnd: 0.755,
+          exitStart: 0.845,
+          exitEnd: 0.88,
+        },
+      },
+      {
+        // Frame 2 (z-index: 3): Garden Pathway with transparent pavilion opening (Act 1 glide 0% -> 30%, Act 2 zoom 30% -> 65%)
+        id: 'frame-2-stillness-path',
+        src: frame2Portal,
+        zIndex: 3,
+        role: 'backdrop',
+        start: 0.0,
+        end: 0.3,
+        scaleFrom: 1.0,
+        scaleTo: 1.18,
+        phase2End: 0.65,
+        phase2ScaleTo: 11.5,
+        phase2Exponential: true,
+        fadeOutStart: 0.63,
+        fadeOutEnd: 0.65,
+        objectPosition: '50% 41%',
+        transformOrigin: '50% 41%',
+        priority: true,
+        overlay: {
+          eyebrow: t('home.frame2Eyebrow'),
+          text: t('home.frame2Caption'),
+          enterStart: 0.38,
+          enterEnd: 0.415,
+          exitStart: 0.485,
+          exitEnd: 0.52,
+        },
+      },
+      {
+        // Frame 1 (z-index: 4): Outer Entrance Gate with transparent archway sweeping past viewport (Act 1: 0% -> 30%)
+        id: 'frame-1-gate-portal',
+        src: heroGatePortal,
+        zIndex: 4,
+        role: 'portal',
+        start: 0.0,
+        end: 0.3,
+        scaleFrom: 1.0,
+        scaleTo: 11.0,
+        scaleExponential: true,
+        fadeOutStart: 0.28,
+        fadeOutEnd: 0.3,
+        objectPosition: '50% 50%',
+        transformOrigin: '50% 50%',
+        priority: true,
+      },
+    ],
+    [t],
+  )
+
+  const landingCtas = useMemo<readonly LandingCtaCard[]>(
+    () => [
+      {
+        id: 'join-retreat',
+        label: t('home.landingCtaRetreat'),
+        subtitle: t('home.landingCtaRetreatDesc'),
+        to: '/connect',
+        icon: 'retreat',
+      },
+      {
+        id: 'explore-programs',
+        label: t('home.landingCtaPrograms'),
+        subtitle: t('home.landingCtaProgramsDesc'),
+        to: '/programmes',
+        icon: 'programs',
+      },
+      {
+        id: 'visit-us',
+        label: t('home.landingCtaVisit'),
+        subtitle: t('home.landingCtaVisitDesc'),
+        to: '/centre',
+        icon: 'visit',
+      },
+    ],
+    [t],
+  )
+
+  const customHeroBg = mediaMap.home_hero?.image_url ?? null
   const prog1Img = mediaMap.home_prog_1?.image_url || zenStone
   const prog2Img = mediaMap.home_prog_2?.image_url || gardenPathway
   const sanctuaryImg = mediaMap.home_sanctuary?.image_url || sanctuaryAerial
@@ -66,38 +191,21 @@ export default function HomePage() {
 
   return (
     <>
-      {/* 1. Hero Section */}
-      <section 
-        className="relative flex min-h-[90vh] items-center justify-center bg-sage-950 overflow-hidden py-24"
-        style={{
-          backgroundImage: `url(${heroBg})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
-        {/* Dark overlay to ensure text contrast */}
-        <div className="absolute inset-0 bg-black/60 pointer-events-none" />
-        
-        <div className="relative z-10 mx-auto max-w-5xl px-4 text-center text-cream-50 flex flex-col items-center">
-          <h1 className="font-serif text-5xl md:text-7xl font-bold tracking-tight leading-tight text-white mb-2">
-            {t('home.heroTitle')}
-          </h1>
-          <p className="font-serif text-2xl md:text-4xl text-cream-100 font-medium tracking-wide mb-8">
-            {t('home.heroSubtitle')}
-          </p>
-          
-          <p className="max-w-2xl text-sm md:text-base leading-relaxed text-cream-200/90 mb-10 text-balance font-medium">
-            {t('home.heroDescription')}
-          </p>
-          
-          <Link
-            to="/connect"
-            className="bg-gold-500 border border-gold-600 hover:bg-gold-600 hover:border-gold-700 text-white font-bold tracking-widest text-xs uppercase px-8 py-3.5 transition-all shadow-md rounded-[2px]"
-          >
-            {t('home.heroCta')}
-          </Link>
-        </div>
-      </section>
+      {/* 1. 4-Frame 2.5D Portal Parallax Scroll Walking Sequence (0% -> 100%) */}
+      <ScrollEntranceHero
+        keyframes={journeyKeyframes}
+        scrollContainerHeight="250vh"
+        customHeroImage={customHeroBg}
+        title={t('home.heroTitle')}
+        subtitle={t('home.heroSubtitle')}
+        description={t('home.heroDescription')}
+        ctaLabel={t('home.heroCta')}
+        ctaTo="/connect"
+        scrollCueLabel={t('home.heroScrollCue')}
+        landingEyebrow={t('home.landingEyebrow')}
+        landingHeading={t('home.landingHeading')}
+        landingCtas={landingCtas}
+      />
 
       {/* 2. Upcoming Events Section */}
       <section className="bg-cream-50 py-24 border-b border-cream-200/50">
