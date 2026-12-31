@@ -57,6 +57,8 @@
     scroll-behavior: smooth;
     font-size: 93.75%;
     overflow-x: clip;
+    font-variant-numeric: lining-nums;
+    font-feature-settings: 'lnum' 1;
   }
 
   body {
