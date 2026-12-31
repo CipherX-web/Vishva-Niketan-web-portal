@@ -1,11 +1,41 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useI18n } from '../../i18n/context'
 
 export default function Footer() {
   const { t } = useI18n()
-  const handleSubmit = (e: React.FormEvent) => {
+  const [email, setEmail] = useState('')
+  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
-    // Handle newsletter subscription
+    const trimmed = email.trim()
+    if (!trimmed) return
+
+    setStatus('submitting')
+    setErrorMessage(null)
+
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: trimmed }),
+      })
+
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null
+        setStatus('error')
+        setErrorMessage(data?.error || null)
+        return
+      }
+
+      setStatus('success')
+      setEmail('')
+    } catch {
+      setStatus('error')
+      setErrorMessage(null)
+    }
   }
 
   return (
@@ -110,17 +140,34 @@ export default function Footer() {
             <form onSubmit={handleSubmit} className="flex border-b border-sage-300 py-1">
               <input
                 type="email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value)
+                  if (status !== 'idle') setStatus('idle')
+                }}
                 placeholder={t('footer.emailPlaceholder')}
                 required
-                className="w-full bg-transparent px-2 py-1 text-sm text-sage-900 placeholder:text-sage-400 focus:outline-none"
+                disabled={status === 'submitting'}
+                className="w-full bg-transparent px-2 py-1 text-sm text-sage-900 placeholder:text-sage-400 focus:outline-none disabled:opacity-60"
               />
               <button
                 type="submit"
-                className="shrink-0 px-3 text-xs font-bold tracking-widest text-gold-600 hover:text-gold-700 transition-colors uppercase cursor-pointer"
+                disabled={status === 'submitting'}
+                className="shrink-0 px-3 text-xs font-bold tracking-widest text-gold-600 hover:text-gold-700 transition-colors uppercase cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
               >
-                {t('footer.submit')}
+                {status === 'submitting' ? t('footer.subscribing') : t('footer.submit')}
               </button>
             </form>
+            {status === 'success' && (
+              <p role="status" className="mt-3 text-xs font-medium text-emerald-700">
+                {t('footer.subscribed')}
+              </p>
+            )}
+            {status === 'error' && (
+              <p role="alert" className="mt-3 text-xs font-medium text-red-700">
+                {errorMessage || t('footer.subscribeError')}
+              </p>
+            )}
           </div>
         </div>
 

@@ -14,9 +14,39 @@ export default function ConnectPage() {
     email: '',
     phone: '',
     message: '',
+    website: '',
   })
-  const submitted = searchParams.get('sent') === '1'
-  const redirectUrl = `${window.location.origin}/connect?sent=1`
+  const [submitting, setSubmitting] = useState(false)
+  const [submitted, setSubmitted] = useState(() => searchParams.get('sent') === '1')
+  const [error, setError] = useState<string | null>(null)
+
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    setSubmitting(true)
+    setError(null)
+    setSubmitted(false)
+
+    try {
+      const res = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formState),
+      })
+
+      if (!res.ok) {
+        const data = (await res.json().catch(() => null)) as { error?: string } | null
+        setError(data?.error || t('connect.errorDesc'))
+        return
+      }
+
+      setSubmitted(true)
+      setFormState({ name: '', email: '', phone: '', message: '', website: '' })
+    } catch {
+      setError(t('connect.errorDesc'))
+    } finally {
+      setSubmitting(false)
+    }
+  }
 
   return (
     <>
@@ -132,15 +162,29 @@ export default function ConnectPage() {
                 </div>
               ) : null}
 
+              {error ? (
+                <div
+                  role="alert"
+                  className="mb-6 rounded-2xl border border-red-200 bg-red-50 p-6 text-red-900 shadow-sm"
+                >
+                  <p className="text-sm leading-relaxed text-red-800">{error}</p>
+                </div>
+              ) : null}
+
               <form
-                action={`https://formsubmit.co/${siteConfig.email}`}
-                method="POST"
+                onSubmit={handleSubmit}
                 className="space-y-5 rounded-2xl border border-sage-100 bg-white p-8 shadow-sm"
               >
-                <input type="hidden" name="_subject" value="New enquiry from Vishva Niketan website" />
-                <input type="hidden" name="_captcha" value="false" />
-                <input type="hidden" name="_template" value="table" />
-                <input type="hidden" name="_next" value={redirectUrl} />
+                <input
+                  type="text"
+                  name="website"
+                  value={formState.website}
+                  onChange={(e) => setFormState({ ...formState, website: e.target.value })}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  className="hidden"
+                  aria-hidden="true"
+                />
 
                 <div>
                   <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-sage-700">
@@ -203,9 +247,10 @@ export default function ConnectPage() {
                 </div>
                 <button
                   type="submit"
-                  className="flex w-full items-center justify-center gap-2 rounded-full bg-sage-700 px-8 py-3 text-sm font-semibold text-cream-50 transition-colors hover:bg-sage-600"
+                  disabled={submitting}
+                  className="flex w-full items-center justify-center gap-2 rounded-full bg-sage-700 px-8 py-3 text-sm font-semibold text-cream-50 transition-colors hover:bg-sage-600 disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {t('connect.sendButton')}
+                  {submitting ? t('connect.sendingButton') : t('connect.sendButton')}
                   <Send className="h-4 w-4" />
                 </button>
               </form>

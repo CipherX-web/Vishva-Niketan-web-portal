@@ -322,7 +322,9 @@
     "phoneFieldPlaceholder": "+94 ...",
     "messageFieldLabel": "Message",
     "messageFieldPlaceholder": "Tell us about your enquiry...",
-    "sendButton": "Send Message"
+    "sendButton": "Send Message",
+    "sendingButton": "Sending...",
+    "errorDesc": "Unable to send your message right now. Please try again or email us directly."
   },
   "footer": {
     "tagline": "Pioneers of Awakening and Healing for All - From Self to Society to Earth.",
@@ -336,6 +338,9 @@
     "newsletterDesc": "Receive occasional reflections and updates on upcoming retreats.",
     "emailPlaceholder": "Your email address",
     "submit": "Submit",
+    "subscribing": "Subscribing...",
+    "subscribed": "Thank you for subscribing to our newsletter.",
+    "subscribeError": "Unable to subscribe right now. Please try again.",
     "copyright": "© Vishva Niketan Peace Centre. All rights reserved."
   },
   "language": {
