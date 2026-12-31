@@ -1,14 +1,32 @@
 import PageHero from '../components/ui/Hero'
 import SectionHeading from '../components/ui/SectionHeading'
 import { useI18n } from '../i18n/context'
+import { useSiteMediaMap } from '../hooks/useCmsData'
 
 export default function PeoplePage() {
   const { t } = useI18n()
+  const { mediaMap } = useSiteMediaMap()
 
   const peopleList = [
-    { name: t('people.p1Name'), role: t('people.p1Role'), description: t('people.p1Desc') },
-    { name: t('people.p2Name'), role: t('people.p2Role'), description: t('people.p2Desc') },
-    { name: t('people.p3Name'), role: t('people.p3Role'), description: t('people.p3Desc') },
+    {
+      name: t('people.p1Name'),
+      role: t('people.p1Role'),
+      description: t('people.p1Desc'),
+      image:
+        mediaMap.people_founder?.image_url || mediaMap.founder_portrait?.image_url || null,
+    },
+    {
+      name: t('people.p2Name'),
+      role: t('people.p2Role'),
+      description: t('people.p2Desc'),
+      image: mediaMap.people_leadership?.image_url || null,
+    },
+    {
+      name: t('people.p3Name'),
+      role: t('people.p3Role'),
+      description: t('people.p3Desc'),
+      image: mediaMap.people_volunteers?.image_url || null,
+    },
   ]
 
   return (
@@ -32,15 +50,23 @@ export default function PeoplePage() {
                 key={person.name}
                 className="overflow-hidden rounded-2xl border border-sage-100 bg-white shadow-sm"
               >
-                <div className="flex h-48 items-center justify-center bg-gradient-to-br from-sage-100 to-sage-200">
-                  <div className="flex h-24 w-24 items-center justify-center rounded-full bg-sage-700 font-serif text-3xl font-semibold text-cream-50">
-                    {person.name
-                      .split(' ')
-                      .map((n) => n[0])
-                      .join('')
-                      .slice(0, 2)}
+                {person.image ? (
+                  <img
+                    src={person.image}
+                    alt={person.name}
+                    className="h-48 w-full object-cover object-top"
+                  />
+                ) : (
+                  <div className="flex h-48 items-center justify-center bg-gradient-to-br from-sage-100 to-sage-200">
+                    <div className="flex h-24 w-24 items-center justify-center rounded-full bg-sage-700 font-serif text-3xl font-semibold text-cream-50">
+                      {person.name
+                        .split(' ')
+                        .map((n) => n[0])
+                        .join('')
+                        .slice(0, 2)}
+                    </div>
                   </div>
-                </div>
+                )}
                 <div className="p-6">
                   <p className="mb-1 text-sm font-medium tracking-wide text-gold-500 uppercase">
                     {person.role}

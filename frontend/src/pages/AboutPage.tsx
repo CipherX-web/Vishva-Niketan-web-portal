@@ -2,35 +2,53 @@ import { Link } from 'react-router-dom'
 import SectionHeading from '../components/ui/SectionHeading'
 import { ArrowRight } from 'lucide-react'
 import { useI18n } from '../i18n/context'
+import { useSiteMediaMap } from '../hooks/useCmsData'
+import { SITE_MEDIA_FALLBACKS } from '../data/siteMediaSlots'
 import handsLogo from '../assets/hands_logo.png'
 
 export default function AboutPage() {
   const { t } = useI18n()
+  const { mediaMap } = useSiteMediaMap()
+
+  const heroImage = mediaMap.about_hero?.image_url || SITE_MEDIA_FALLBACKS.about_hero || ''
 
   const aboutLinks = [
     {
       title: t('about.cards.founderTitle'),
       description: t('about.cards.founderDesc'),
       path: '/about/founder',
-      image: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=800&q=80',
+      image:
+        mediaMap.about_founder_card?.image_url ||
+        mediaMap.founder_portrait?.image_url ||
+        SITE_MEDIA_FALLBACKS.about_founder_card ||
+        '',
     },
     {
       title: t('about.cards.historyTitle'),
       description: t('about.cards.historyDesc'),
       path: '/about/history',
-      image: 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&q=80',
+      image:
+        mediaMap.about_history_card?.image_url ||
+        SITE_MEDIA_FALLBACKS.about_history_card ||
+        '',
     },
     {
       title: t('about.cards.trustTitle'),
       description: t('about.cards.trustDesc'),
       path: '/about/trust',
-      image: 'https://images.unsplash.com/photo-1593113598332-cd288d649433?w=800&q=80',
+      image:
+        mediaMap.about_trust_card?.image_url ||
+        SITE_MEDIA_FALLBACKS.about_trust_card ||
+        '',
     },
     {
       title: t('about.cards.peopleTitle'),
       description: t('about.cards.peopleDesc'),
       path: '/about/people',
-      image: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=800&q=80',
+      image:
+        mediaMap.about_people_card?.image_url ||
+        SITE_MEDIA_FALLBACKS.about_people_card ||
+        '',
     },
   ]
 
@@ -40,7 +58,7 @@ export default function AboutPage() {
       <section 
         className="relative flex min-h-[50vh] items-center justify-center bg-sage-950 overflow-hidden py-24"
         style={{
-          backgroundImage: `url(https://images.unsplash.com/photo-1447752875215-b2761acb3c5d?w=1600&q=80)`,
+          backgroundImage: `url(${heroImage})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
