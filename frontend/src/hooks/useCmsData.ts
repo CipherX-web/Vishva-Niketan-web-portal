@@ -59,9 +59,53 @@ export function usePublishedProgrammes() {
   return { programmes, loading }
 }
 
+const SITE_MEDIA_CACHE_KEY = 'vn_site_media_cache_v1'
+let cachedSiteMediaMap: Record<string, SiteMediaSlot> | null = null
+
+function readCachedSiteMedia(): Record<string, SiteMediaSlot> | null {
+  if (cachedSiteMediaMap) return cachedSiteMediaMap
+  if (typeof window === 'undefined') return null
+  try {
+    const raw = window.sessionStorage.getItem(SITE_MEDIA_CACHE_KEY)
+    if (!raw) return null
+    const parsed = JSON.parse(raw) as Record<string, SiteMediaSlot>
+    if (parsed && typeof parsed === 'object') {
+      cachedSiteMediaMap = parsed
+      return parsed
+    }
+  } catch {
+    // Ignore storage access or parse errors
+  }
+  return null
+}
+
+function writeCachedSiteMedia(map: Record<string, SiteMediaSlot>): void {
+  cachedSiteMediaMap = map
+  if (typeof window === 'undefined') return
+  try {
+    window.sessionStorage.setItem(SITE_MEDIA_CACHE_KEY, JSON.stringify(map))
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
+export function invalidateSiteMediaCache(): void {
+  cachedSiteMediaMap = null
+  if (typeof window === 'undefined') return
+  try {
+    window.sessionStorage.removeItem(SITE_MEDIA_CACHE_KEY)
+  } catch {
+    // Ignore storage access errors
+  }
+}
+
 export function useSiteMediaMap() {
-  const [mediaMap, setMediaMap] = useState<Record<string, SiteMediaSlot>>({})
-  const [loading, setLoading] = useState(Boolean(supabase))
+  const [mediaMap, setMediaMap] = useState<Record<string, SiteMediaSlot>>(
+    () => readCachedSiteMedia() ?? {},
+  )
+  const [loading, setLoading] = useState<boolean>(
+    () => Boolean(supabase) && !readCachedSiteMedia(),
+  )
 
   useEffect(() => {
     if (!supabase) return
@@ -76,6 +120,7 @@ export function useSiteMediaMap() {
           for (const row of data as SiteMediaSlot[]) {
             map[row.slot_key] = row
           }
+          writeCachedSiteMedia(map)
           setMediaMap(map)
         }
         if (!cancelled) setLoading(false)

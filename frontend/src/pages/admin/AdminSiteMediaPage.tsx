@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Upload, RotateCcw, Image as ImageIcon } from 'lucide-react'
 import { deleteMediaFile, supabase, uploadMediaFile } from '../../lib/supabase'
+import { invalidateSiteMediaCache } from '../../hooks/useCmsData'
 import { SITE_MEDIA_FALLBACKS, SITE_MEDIA_SLOTS } from '../../data/siteMediaSlots'
 import type { SiteMediaSlot } from '../../types/cms'
 
@@ -106,6 +107,7 @@ export default function AdminSiteMediaPage() {
       if (slot.storage_path) {
         await deleteMediaFile(slot.storage_path)
       }
+      invalidateSiteMediaCache()
       await loadSlots()
     } catch (err) {
       if (uploadedPath) {
@@ -131,6 +133,7 @@ export default function AdminSiteMediaPage() {
       if (slot.storage_path) {
         await deleteMediaFile(slot.storage_path)
       }
+      invalidateSiteMediaCache()
       await loadSlots()
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to reset site image.')

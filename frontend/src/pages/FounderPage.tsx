@@ -6,7 +6,7 @@ import { SITE_MEDIA_FALLBACKS } from '../data/siteMediaSlots'
 
 export default function FounderPage() {
   const { t } = useI18n()
-  const { mediaMap } = useSiteMediaMap()
+  const { mediaMap, loading: mediaLoading } = useSiteMediaMap()
 
   const founderImg =
     mediaMap.founder_portrait?.image_url || SITE_MEDIA_FALLBACKS.founder_portrait || ''
@@ -19,15 +19,22 @@ export default function FounderPage() {
         subtitle={t('founder.heroSubtitle')}
       />
 
-      <section className="py-20">
-        <div className="mx-auto max-w-7xl px-4">
-          <div className="grid items-start gap-12 lg:grid-cols-2">
-            <div>
-              <img
-                src={founderImg}
-                alt={founderAlt}
-                className="aspect-[3/4] w-full rounded-2xl object-cover shadow-lg"
-              />
+      <section className="py-14 lg:py-16">
+        <div className="mx-auto max-w-6xl px-4">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,380px)_1fr] lg:gap-12">
+            <div className="mx-auto w-full max-w-sm lg:mx-0">
+              {mediaLoading ? (
+                <div
+                  aria-hidden="true"
+                  className="aspect-[4/5] max-h-[70vh] w-full animate-pulse rounded-2xl bg-cream-200/80 shadow-lg"
+                />
+              ) : (
+                <img
+                  src={founderImg}
+                  alt={founderAlt}
+                  className="aspect-[4/5] max-h-[70vh] w-full rounded-2xl object-cover object-top shadow-lg"
+                />
+              )}
             </div>
             <div>
               <SectionHeading

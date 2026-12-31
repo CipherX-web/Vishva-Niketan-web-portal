@@ -5,7 +5,7 @@ import { useSiteMediaMap } from '../hooks/useCmsData'
 
 export default function PeoplePage() {
   const { t } = useI18n()
-  const { mediaMap } = useSiteMediaMap()
+  const { mediaMap, loading: mediaLoading } = useSiteMediaMap()
 
   const peopleList = [
     {
@@ -50,7 +50,9 @@ export default function PeoplePage() {
                 key={person.name}
                 className="overflow-hidden rounded-2xl border border-sage-100 bg-white shadow-sm"
               >
-                {person.image ? (
+                {mediaLoading ? (
+                  <div aria-hidden="true" className="h-48 w-full animate-pulse bg-sage-100" />
+                ) : person.image ? (
                   <img
                     src={person.image}
                     alt={person.name}

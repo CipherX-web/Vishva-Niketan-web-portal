@@ -8,7 +8,7 @@ import handsLogo from '../assets/hands_logo.png'
 
 export default function AboutPage() {
   const { t } = useI18n()
-  const { mediaMap } = useSiteMediaMap()
+  const { mediaMap, loading: mediaLoading } = useSiteMediaMap()
 
   const heroImage = mediaMap.about_hero?.image_url || SITE_MEDIA_FALLBACKS.about_hero || ''
 
@@ -57,11 +57,15 @@ export default function AboutPage() {
       {/* Premium Hero Section */}
       <section 
         className="relative flex min-h-[50vh] items-center justify-center bg-sage-950 overflow-hidden py-24"
-        style={{
-          backgroundImage: `url(${heroImage})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
+        style={
+          mediaLoading
+            ? undefined
+            : {
+                backgroundImage: `url(${heroImage})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+              }
+        }
       >
         <div className="absolute inset-0 bg-black/60 pointer-events-none" />
         <div className="relative z-10 mx-auto max-w-4xl px-4 text-center text-cream-50">
@@ -106,11 +110,15 @@ export default function AboutPage() {
               >
                 <div>
                   <div className="aspect-[16/10] overflow-hidden">
-                    <img
-                      src={item.image}
-                      alt={item.title}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-103"
-                    />
+                    {mediaLoading ? (
+                      <div aria-hidden="true" className="h-full w-full animate-pulse bg-sage-100" />
+                    ) : (
+                      <img
+                        src={item.image}
+                        alt={item.title}
+                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-103"
+                      />
+                    )}
                   </div>
                   <div className="p-8">
                     <div className="flex items-center gap-3 mb-3">
